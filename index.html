@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Veronika Jelenová — Regulace nervové soustavy</title>
+  <title>Ing. Veronika Jelenová — Regulace nervové soustavy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -23,7 +23,6 @@
       --body:        #3D3838;
       --muted:       #6B6058;
       --border:      #EADDD3;
-      --skin:        #F0E5DB;
     }
 
     body {
@@ -54,10 +53,16 @@
       justify-content: space-between;
     }
     nav .logo {
-      font-size: 15px;
+      font-size: 17px;
       font-weight: 700;
       color: var(--anthracite);
       letter-spacing: .02em;
+    }
+    nav .logo .title {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-right: 4px;
     }
     nav .badge {
       background: var(--sage-lt);
@@ -71,34 +76,28 @@
     /* ── HERO ── */
     .hero {
       background: var(--cream);
-      padding: 72px 0 64px;
+      padding: 80px 0 72px;
     }
     .hero .container {
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 48px;
+      gap: 64px;
       align-items: center;
     }
-    .hero-text h1 {
-      font-size: clamp(36px, 5vw, 52px);
-      font-weight: 700;
-      color: var(--anthracite);
-      line-height: 1.1;
-      margin-bottom: 12px;
-    }
-    .hero-text .divider {
-      width: 56px;
-      height: 3px;
-      background: var(--fuchsia);
-      border-radius: 2px;
+    .hero-text .hero-label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--fuchsia);
       margin-bottom: 20px;
     }
-    .hero-roles {
+    .hero-text .hero-roles {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 0;
-      margin-bottom: 28px;
+      margin-bottom: 32px;
     }
     .hero-roles .role-item {
       font-size: 14px;
@@ -110,19 +109,32 @@
       margin: 0 8px;
       opacity: .5;
     }
-    .hero-text .subtitle {
-      font-size: 22px;
+    .hero-text .hero-headline {
+      font-size: clamp(38px, 5vw, 58px);
       font-weight: 700;
       color: var(--anthracite);
+      line-height: 1.1;
       margin-bottom: 6px;
     }
-    .hero-text .tagline {
-      font-style: italic;
-      font-size: 16px;
-      color: var(--muted);
-      margin-bottom: 32px;
+    .hero-text .hero-headline-2 {
+      font-size: clamp(38px, 5vw, 58px);
+      font-weight: 700;
+      color: var(--fuchsia);
+      line-height: 1.1;
+      margin-bottom: 28px;
     }
-    .hero-text .cta-group {
+    .hero-text .hero-body {
+      font-size: 17px;
+      color: var(--body);
+      line-height: 1.7;
+      max-width: 560px;
+      margin-bottom: 36px;
+    }
+    .hero-text .hero-body strong {
+      color: var(--anthracite);
+      font-weight: 600;
+    }
+    .cta-group {
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
@@ -152,30 +164,14 @@
       transition: background .2s;
       display: inline-block;
     }
-    .btn-secondary:hover { background: var(--cream); }
-
-    .hero-photo {
-      position: relative;
-      flex-shrink: 0;
-    }
-    .hero-photo img {
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center top;
-      border: 4px solid var(--fuchsia);
-      display: block;
-    }
+    .btn-secondary:hover { background: var(--white); }
 
     /* ── BIO ── */
     .bio {
       padding: 72px 0;
       background: var(--white);
     }
-    .bio .container {
-      max-width: 720px;
-    }
+    .bio .container { max-width: 720px; }
     .bio blockquote {
       border-left: 3px solid var(--sage);
       padding: 4px 0 4px 28px;
@@ -265,21 +261,35 @@
       margin-top: 5px;
     }
 
-    /* ── QUOTE ── */
+    /* ── QUOTE + FOTO ── */
     .quote-section {
       background: var(--cream);
       padding: 72px 0;
     }
+    .quote-section .container {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 64px;
+      align-items: center;
+    }
     .quote-section blockquote {
       border-left: 3px solid var(--fuchsia);
       padding: 4px 0 4px 28px;
-      max-width: 680px;
     }
     .quote-section blockquote p {
       font-style: italic;
       font-size: 17px;
       line-height: 1.8;
       color: var(--anthracite);
+    }
+    .quote-photo img {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 4px solid var(--fuchsia);
+      display: block;
     }
 
     /* ── MOŽNOSTI SPOLUPRÁCE ── */
@@ -318,7 +328,7 @@
       gap: 8px;
       text-align: right;
     }
-    .footer-contact a {
+    .footer-contact a, .footer-contact span {
       color: #b0a8a5;
       font-size: 14px;
     }
@@ -348,15 +358,12 @@
 
     /* ── RESPONSIVE ── */
     @media (max-width: 720px) {
-      .hero .container {
+      .hero .container,
+      .quote-section .container {
         grid-template-columns: 1fr;
       }
-      .hero-photo {
-        order: -1;
-        display: flex;
-        justify-content: center;
-      }
-      .hero-photo img { width: 160px; height: 160px; }
+      .quote-photo { display: flex; justify-content: center; }
+      .quote-photo img { width: 180px; height: 180px; }
       .cards { grid-template-columns: 1fr; }
       .footer-top { flex-direction: column; }
       .footer-contact { text-align: left; }
@@ -368,7 +375,7 @@
   <!-- NAV -->
   <nav>
     <div class="container">
-      <span class="logo">Veronika Jelenová</span>
+      <span class="logo"><span class="title">Ing.</span> Veronika Jelenová</span>
       <span class="badge">Mind and Body Science</span>
     </div>
   </nav>
@@ -377,8 +384,7 @@
   <section class="hero">
     <div class="container">
       <div class="hero-text">
-        <h1>Ing. Veronika Jelenová</h1>
-        <div class="divider"></div>
+        <p class="hero-label">Regulace nervové soustavy</p>
         <div class="hero-roles">
           <span class="role-item">Inženýrka biochemie</span>
           <span class="role-sep">·</span>
@@ -388,15 +394,16 @@
           <span class="role-sep">·</span>
           <span class="role-item">QP ve farmaceutickém průmyslu</span>
         </div>
-        <p class="subtitle">Regulace nervové soustavy</p>
-        <p class="tagline">Věda, která dýchá s duší</p>
+        <p class="hero-headline">Míň chaosu v těle.</p>
+        <p class="hero-headline-2">Jasno v hlavě.</p>
+        <p class="hero-body">
+          <strong>Tělo, které pracuje pro vás, ne proti vám.</strong><br />
+          Vaše tělo má návod k použití, jen vám ho nikdo nedal. Vybírám ty nejúčinnější techniky napříč různými obory, které vám pomůžou pochopit a hlavně ovlivnit, co se ve vás děje.
+        </p>
         <div class="cta-group">
           <a href="mailto:veronika@veronikajelenova.com" class="btn-primary">Napište mi</a>
           <a href="https://www.linkedin.com/in/veronika-jelenova" class="btn-secondary" target="_blank" rel="noopener">LinkedIn</a>
         </div>
-      </div>
-      <div class="hero-photo">
-        <img src="U_9469.jpg" alt="Veronika Jelenová" />
       </div>
     </div>
   </section>
@@ -406,10 +413,9 @@
     <div class="container">
       <blockquote>
         <p>
-          Mám za sebou roky v biochemii a farmaceutickém průmyslu.<br />
-          Dnes propojuji vědecké zázemí s jógou, dechem a prací s nervovým systémem.<br />
-          Pomáhám ženám porozumět svému tělu — a najít praktické nástroje,<br />
-          které fungují v běžném životě, i v těch nejnáročnějších obdobích.
+          „Vaše autonomní nervová soustava ovlivňuje to, jak se cítíte,<br />
+          jak myslíte, jak reagujete. Naučte se s ní pracovat,<br />
+          aby vaše tělo a hlava fungovaly pro vás, ne proti vám."
         </p>
       </blockquote>
     </div>
@@ -426,7 +432,7 @@
             <span class="dot dot-fuchsia"></span>
             <h3>Vědecké zázemí</h3>
           </div>
-          <p>Biochemie, neurobiologie stresu. Pochopení principů jako klíč k porozumění toho, co se děje v těle.</p>
+          <p>Biochemie, neurobiologie stresu. Pochopení principů jako klíč k porozumění toho, co se děje v těle. Zvýšení kapacity nervové soustavy pro zvládání stresu.</p>
         </div>
 
         <div class="card">
@@ -434,7 +440,7 @@
             <span class="dot dot-fuchsia"></span>
             <h3>Práce s tělem</h3>
           </div>
-          <p>Jóga, dech, somatika, mikrorituály. Tělo jako vstupní brána ke změně.</p>
+          <p>Jóga, dech, somatika, mikrorituály. Tělo jako vstupní brána ke změně pocitů a myšlení.</p>
         </div>
 
         <div class="card">
@@ -456,7 +462,7 @@
       <ul class="takeaway-list">
         <li>
           <span class="bullet" style="background: var(--fuchsia);"></span>
-          Pochopení toho, jak stres ovlivňuje tělo a nervový systém
+          Pochopení toho, jak stres ovlivňuje nervový systém, tělo a mysl
         </li>
         <li>
           <span class="bullet" style="background: var(--sage);"></span>
@@ -474,16 +480,20 @@
     </div>
   </section>
 
-  <!-- QUOTE -->
+  <!-- QUOTE + FOTO -->
   <section class="quote-section">
     <div class="container">
       <blockquote>
         <p>
-          „Vaše autonomní nervová soustava ovlivňuje to, jak se cítíte,<br />
-          jak myslíte, jak reagujete. Naučte se s ní pracovat,<br />
-          aby vaše tělo a hlava fungovaly pro vás, ne proti vám."
+          Mám za sebou roky v biochemii a farmaceutickém průmyslu.<br />
+          Dnes propojuji vědecké zázemí s jógou, dechem a prací s nervovým systémem.<br />
+          Pomáhám ženám porozumět svému tělu — a najít praktické nástroje,<br />
+          které fungují v běžném životě, i v těch nejnáročnějších obdobích.
         </p>
       </blockquote>
+      <div class="quote-photo">
+        <img src="U_9469.jpg" alt="Ing. Veronika Jelenová" />
+      </div>
     </div>
   </section>
 
@@ -519,11 +529,12 @@
     <div class="container">
       <div class="footer-top">
         <div>
-          <p class="footer-name">Veronika Jelenová</p>
+          <p class="footer-name">Ing. Veronika Jelenová</p>
           <p class="footer-sub">Mind and Body Science &nbsp;·&nbsp; Věda, která dýchá s duší</p>
         </div>
         <div class="footer-contact">
           <a href="mailto:veronika@veronikajelenova.com">veronika@veronikajelenova.com</a>
+          <a href="tel:+420728760448">+420 728 760 448</a>
           <a href="https://www.linkedin.com/in/veronika-jelenova" target="_blank" rel="noopener">LinkedIn: Veronika Jelenová</a>
           <a href="https://joga.veronikajelenova.com" target="_blank" rel="noopener">joga.veronikajelenova.com</a>
         </div>
@@ -536,7 +547,7 @@
         <span class="footer-tag">Regulace stresu</span>
         <span class="footer-tag">Nervový systém</span>
       </div>
-      <p class="footer-copy">© 2026 Veronika Jelenová. Všechna práva vyhrazena.</p>
+      <p class="footer-copy">© 2026 Ing. Veronika Jelenová. Všechna práva vyhrazena.</p>
     </div>
   </footer>
 
