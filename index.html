@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veronika Jelenová — Regulace nervové soustavy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white:       #FFFFFF;
+      --cream:       #FAF6F3;
+      --fuchsia:     #D4577A;
+      --fuchsia-dk:  #B8456A;
+      --fuchsia-lt:  #FCEDF1;
+      --sage:        #6B8F7B;
+      --sage-lt:     #EDF3EF;
+      --sage-dk:     #4A6B55;
+      --anthracite:  #2A2A2A;
+      --body:        #3D3838;
+      --muted:       #6B6058;
+      --border:      #EADDD3;
+      --skin:        #F0E5DB;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--white);
+      color: var(--body);
+      line-height: 1.65;
+    }
+
+    a { color: var(--fuchsia); text-decoration: none; }
+    a:hover { color: var(--fuchsia-dk); }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      background: var(--white);
+    }
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    nav .logo {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--anthracite);
+      letter-spacing: .02em;
+    }
+    nav .badge {
+      background: var(--sage-lt);
+      color: var(--sage-dk);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 14px;
+      border-radius: 50px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--cream);
+      padding: 72px 0 64px;
+    }
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-text h1 {
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 700;
+      color: var(--anthracite);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .hero-text .divider {
+      width: 56px;
+      height: 3px;
+      background: var(--fuchsia);
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+    .hero-roles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 28px;
+    }
+    .hero-roles .role-item {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--fuchsia);
+    }
+    .hero-roles .role-sep {
+      color: var(--fuchsia);
+      margin: 0 8px;
+      opacity: .5;
+    }
+    .hero-text .subtitle {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--anthracite);
+      margin-bottom: 6px;
+    }
+    .hero-text .tagline {
+      font-style: italic;
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+    .hero-text .cta-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--fuchsia);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 500;
+      padding: 13px 32px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: background .2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--fuchsia-dk); color: var(--white); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--anthracite);
+      font-size: 15px;
+      font-weight: 400;
+      padding: 12px 28px;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background .2s;
+      display: inline-block;
+    }
+    .btn-secondary:hover { background: var(--cream); }
+
+    .hero-photo {
+      position: relative;
+      flex-shrink: 0;
+    }
+    .hero-photo img {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 4px solid var(--fuchsia);
+      display: block;
+    }
+
+    /* ── BIO ── */
+    .bio {
+      padding: 72px 0;
+      background: var(--white);
+    }
+    .bio .container {
+      max-width: 720px;
+    }
+    .bio blockquote {
+      border-left: 3px solid var(--sage);
+      padding: 4px 0 4px 28px;
+    }
+    .bio blockquote p {
+      font-style: italic;
+      font-size: 18px;
+      line-height: 1.75;
+      color: var(--anthracite);
+    }
+
+    /* ── PŘÍSTUP ── */
+    .approach {
+      background: var(--cream);
+      padding: 72px 0;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-fuchsia { background: var(--fuchsia); }
+    .dot-sage    { background: var(--sage); }
+    .card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--anthracite);
+    }
+    .card p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── CO SI ŽENY ODNÁŠÍ ── */
+    .takeaways {
+      padding: 72px 0;
+      background: var(--white);
+    }
+    .takeaway-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 28px;
+      max-width: 680px;
+    }
+    .takeaway-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 16px;
+      color: var(--body);
+      line-height: 1.55;
+    }
+    .takeaway-list .bullet {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+
+    /* ── QUOTE ── */
+    .quote-section {
+      background: var(--cream);
+      padding: 72px 0;
+    }
+    .quote-section blockquote {
+      border-left: 3px solid var(--fuchsia);
+      padding: 4px 0 4px 28px;
+      max-width: 680px;
+    }
+    .quote-section blockquote p {
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--anthracite);
+    }
+
+    /* ── MOŽNOSTI SPOLUPRÁCE ── */
+    .collab {
+      padding: 72px 0;
+      background: var(--white);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--anthracite);
+      padding: 48px 0 36px;
+      color: #b0a8a5;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 32px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+    .footer-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .footer-sub {
+      font-size: 13px;
+      color: #b0a8a5;
+    }
+    .footer-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: right;
+    }
+    .footer-contact a {
+      color: #b0a8a5;
+      font-size: 14px;
+    }
+    .footer-contact a:hover { color: var(--white); }
+    .footer-divider {
+      border: none;
+      border-top: 1px solid #3d3434;
+      margin-bottom: 24px;
+    }
+    .footer-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .footer-tag {
+      background: #3a3232;
+      color: #b0a8a5;
+      font-size: 12px;
+      padding: 5px 14px;
+      border-radius: 50px;
+    }
+    .footer-copy {
+      font-size: 12px;
+      color: #6b6060;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 720px) {
+      .hero .container {
+        grid-template-columns: 1fr;
+      }
+      .hero-photo {
+        order: -1;
+        display: flex;
+        justify-content: center;
+      }
+      .hero-photo img { width: 160px; height: 160px; }
+      .cards { grid-template-columns: 1fr; }
+      .footer-top { flex-direction: column; }
+      .footer-contact { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="container">
+      <span class="logo">Veronika Jelenová</span>
+      <span class="badge">Mind and Body Science</span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-text">
+        <h1>Ing. Veronika Jelenová</h1>
+        <div class="divider"></div>
+        <div class="hero-roles">
+          <span class="role-item">Inženýrka biochemie</span>
+          <span class="role-sep">·</span>
+          <span class="role-item">Lektorka jógy</span>
+          <span class="role-sep">·</span>
+          <span class="role-item">Koučka</span>
+          <span class="role-sep">·</span>
+          <span class="role-item">QP ve farmaceutickém průmyslu</span>
+        </div>
+        <p class="subtitle">Regulace nervové soustavy</p>
+        <p class="tagline">Věda, která dýchá s duší</p>
+        <div class="cta-group">
+          <a href="mailto:veronika@veronikajelenova.com" class="btn-primary">Napište mi</a>
+          <a href="https://www.linkedin.com/in/veronika-jelenova" class="btn-secondary" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="U_9469.jpg" alt="Veronika Jelenová" />
+      </div>
+    </div>
+  </section>
+
+  <!-- BIO -->
+  <section class="bio">
+    <div class="container">
+      <blockquote>
+        <p>
+          Mám za sebou roky v biochemii a farmaceutickém průmyslu.<br />
+          Dnes propojuji vědecké zázemí s jógou, dechem a prací s nervovým systémem.<br />
+          Pomáhám ženám porozumět svému tělu — a najít praktické nástroje,<br />
+          které fungují v běžném životě, i v těch nejnáročnějších obdobích.
+        </p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- PŘÍSTUP -->
+  <section class="approach">
+    <div class="container">
+      <p class="section-label">Přístup</p>
+      <div class="cards">
+
+        <div class="card">
+          <div class="card-header">
+            <span class="dot dot-fuchsia"></span>
+            <h3>Vědecké zázemí</h3>
+          </div>
+          <p>Biochemie, neurobiologie stresu. Pochopení principů jako klíč k porozumění toho, co se děje v těle.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="dot dot-fuchsia"></span>
+            <h3>Práce s tělem</h3>
+          </div>
+          <p>Jóga, dech, somatika, mikrorituály. Tělo jako vstupní brána ke změně.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="dot dot-fuchsia"></span>
+            <h3>Praktické nástroje</h3>
+          </div>
+          <p>Konkrétní techniky do reálného dne bez dalšího tlaku na výkon.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CO SI ŽENY ODNÁŠÍ -->
+  <section class="takeaways">
+    <div class="container">
+      <p class="section-label">Co si ženy odnáší</p>
+      <ul class="takeaway-list">
+        <li>
+          <span class="bullet" style="background: var(--fuchsia);"></span>
+          Pochopení toho, jak stres ovlivňuje tělo a nervový systém
+        </li>
+        <li>
+          <span class="bullet" style="background: var(--sage);"></span>
+          Praktické techniky pro každodenní regulaci, použitelné hned
+        </li>
+        <li>
+          <span class="bullet" style="background: var(--fuchsia);"></span>
+          Vnitřní oporu i v náročném životním nebo hormonálním období
+        </li>
+        <li>
+          <span class="bullet" style="background: var(--sage);"></span>
+          Schopnost reagovat vědoměji a pracovat s tělem, ne proti němu
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote-section">
+    <div class="container">
+      <blockquote>
+        <p>
+          „Vaše autonomní nervová soustava ovlivňuje to, jak se cítíte,<br />
+          jak myslíte, jak reagujete. Naučte se s ní pracovat,<br />
+          aby vaše tělo a hlava fungovaly pro vás, ne proti vám."
+        </p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- MOŽNOSTI SPOLUPRÁCE -->
+  <section class="collab">
+    <div class="container">
+      <p class="section-label">Možnosti spolupráce</p>
+      <div class="cards">
+        <div class="card">
+          <div class="card-header">
+            <span class="dot dot-fuchsia"></span>
+            <h3>Individuální konzultace</h3>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="dot dot-fuchsia"></span>
+            <h3>Přednášky</h3>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="dot dot-fuchsia"></span>
+            <h3>Firemní workshopy</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-name">Veronika Jelenová</p>
+          <p class="footer-sub">Mind and Body Science &nbsp;·&nbsp; Věda, která dýchá s duší</p>
+        </div>
+        <div class="footer-contact">
+          <a href="mailto:veronika@veronikajelenova.com">veronika@veronikajelenova.com</a>
+          <a href="https://www.linkedin.com/in/veronika-jelenova" target="_blank" rel="noopener">LinkedIn: Veronika Jelenová</a>
+          <a href="https://joga.veronikajelenova.com" target="_blank" rel="noopener">joga.veronikajelenova.com</a>
+        </div>
+      </div>
+      <hr class="footer-divider" />
+      <div class="footer-tags">
+        <span class="footer-tag">Biochemie &amp; farmacie</span>
+        <span class="footer-tag">Jóga &amp; somatika</span>
+        <span class="footer-tag">Dechové techniky</span>
+        <span class="footer-tag">Regulace stresu</span>
+        <span class="footer-tag">Nervový systém</span>
+      </div>
+      <p class="footer-copy">© 2026 Veronika Jelenová. Všechna práva vyhrazena.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
