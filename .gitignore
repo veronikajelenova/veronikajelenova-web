@@ -1,4 +1,6 @@
 .claude/
+CLAUDE.md
+claude-setup-improvements.md
 server.ps1
 *.docx
 *.pdf

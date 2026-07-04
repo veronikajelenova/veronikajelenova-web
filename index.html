@@ -260,6 +260,16 @@
       flex-shrink: 0;
     }
     .dot-fuchsia { background: var(--fuchsia); }
+    .dot-sage { background: var(--sage); }
+    .card-link {
+      display: block;
+      text-decoration: none;
+      transition: transform .2s, border-color .2s;
+    }
+    .card-link:hover {
+      transform: scale(1.03);
+      border-color: var(--sage);
+    }
     .card h3 {
       font-size: 16px;
       font-weight: 700;
@@ -658,6 +668,13 @@
             <h3>Firemní workshopy</h3>
           </div>
         </div>
+        <a class="card card-link" href="https://joga.veronikajelenova.com" target="_blank" rel="noopener">
+          <div class="card-header">
+            <span class="dot dot-sage"></span>
+            <h3>Jóga v Kobylisích</h3>
+          </div>
+          <p>Lekce jógy v Praze. Klikněte a podívejte se.</p>
+        </a>
       </div>
     </div>
   </section>
