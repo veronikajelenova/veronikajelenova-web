@@ -437,51 +437,39 @@
     /* ── FOOTER ── */
     footer {
       background: #1e1a1a;
-      padding: 48px 0 36px;
+      padding: 40px 0 32px;
       color: #b0a8a5;
+      text-align: center;
     }
-    .footer-top {
+    footer p { font-size: 14px; }
+    footer a { color: #b0a8a5; transition: color .25s; }
+    footer a:hover { color: var(--white); }
+    .footer-meta { margin-top: 8px; font-size: 12px; opacity: .7; }
+    .footer-legal {
+      margin-top: 12px;
+      font-size: 12px;
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 32px;
-      margin-bottom: 36px;
+      gap: 20px;
+      justify-content: center;
       flex-wrap: wrap;
     }
-    .footer-name {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 6px;
-    }
-    .footer-sub { font-size: 13px; color: #b0a8a5; }
-    .footer-contact {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      text-align: right;
-    }
-    .footer-contact a { color: #b0a8a5; font-size: 14px; }
-    .footer-contact a:hover { color: var(--white); }
-    .footer-divider {
-      border: none;
-      border-top: 1px solid #2e2828;
-      margin-bottom: 24px;
-    }
-    .footer-tags {
+    .footer-legal a { color: rgba(250,246,243,0.45); }
+
+    /* ── ŠTÍTKY V O MNĚ ── */
+    .about-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 28px;
+      margin-top: 24px;
     }
-    .footer-tag {
-      background: #2a2424;
-      color: #b0a8a5;
+    .about-tag {
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--muted);
       font-size: 12px;
       padding: 5px 14px;
       border-radius: 50px;
     }
-    .footer-copy { font-size: 12px; color: #5a5050; }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 768px) {
@@ -638,6 +626,13 @@
         <p style="margin-top: 16px; font-size: 15px; line-height: 1.7; color: var(--muted);">
           Z toho se zrodilo vše, co dnes dělám. Pomáhám lidem porozumět svému tělu a najít praktické nástroje, které jim fungují v běžném životě, i v těch nejnáročnějších obdobích.
         </p>
+        <div class="about-tags">
+          <span class="about-tag">Biochemie &amp; farmacie</span>
+          <span class="about-tag">Jóga &amp; somatika</span>
+          <span class="about-tag">Dechové techniky</span>
+          <span class="about-tag">Regulace stresu</span>
+          <span class="about-tag">Nervový systém</span>
+        </div>
       </div>
     </div>
   </section>
@@ -722,27 +717,12 @@
   <!-- FOOTER -->
   <footer>
     <div class="container">
-      <div class="footer-top">
-        <div>
-          <p class="footer-name">Veronika Jelenová</p>
-          <p class="footer-sub">Mind and Body Science &nbsp;·&nbsp; Věda, která dýchá s duší</p>
-        </div>
-        <div class="footer-contact">
-          <a href="mailto:veronika@veronikajelenova.com">veronika@veronikajelenova.com</a>
-          <a href="tel:+420728760448">+420 728 760 448</a>
-          <a href="https://www.linkedin.com/in/veronika-jelenova" target="_blank" rel="noopener">LinkedIn: Veronika Jelenová</a>
-          <a href="https://joga.veronikajelenova.com" target="_blank" rel="noopener">joga.veronikajelenova.com</a>
-        </div>
-      </div>
-      <hr class="footer-divider" />
-      <div class="footer-tags">
-        <span class="footer-tag">Biochemie &amp; farmacie</span>
-        <span class="footer-tag">Jóga &amp; somatika</span>
-        <span class="footer-tag">Dechové techniky</span>
-        <span class="footer-tag">Regulace stresu</span>
-        <span class="footer-tag">Nervový systém</span>
-      </div>
-      <p class="footer-copy">© 2026 Veronika Jelenová. Všechna práva vyhrazena.</p>
+      <p>© 2026 Veronika Jelenová &nbsp;|&nbsp; Regulace nervové soustavy</p>
+      <p class="footer-meta"><a href="mailto:veronika@veronikajelenova.com">veronika@veronikajelenova.com</a> &nbsp;|&nbsp; <a href="tel:+420728760448">+420 728 760 448</a> &nbsp;|&nbsp; IČ: 02582180</p>
+      <p class="footer-legal">
+        <a href="/zasady-ochrany-osobnich-udaju">Ochrana osobních údajů</a>
+        <a href="/obchodni-podminky">Obchodní podmínky</a>
+      </p>
     </div>
   </footer>
 
