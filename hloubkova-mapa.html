@@ -16,8 +16,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" /></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Caveat:wght@600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Caveat:wght@600;700&display=swap" /></noscript>
 
   <style>
     :root {
@@ -57,6 +57,18 @@
     strong { font-weight: 500; color: var(--anthracite); }
 
     .check-list { list-style: none; margin: 20px 0; padding: 0; }
+
+    /* ── RUČNĚ KRESLENÉ ZVÝRAZNĚNÍ (styl webináře) ── */
+    .marker {
+      background-color: rgba(212, 87, 122, 0.18);
+      background-repeat: no-repeat;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      padding: 0.1em 0.32em;
+      border-radius: 4px 9px 4px 10px / 7px 4px 9px 4px;
+    }
+    .hand-underline { position: relative; display: inline-block; }
+    .hand-underline svg { position: absolute; left: -2%; right: -2%; bottom: -0.22em; width: 104%; height: 0.5em; overflow: visible; }
     .check-list li { display: flex; gap: 12px; margin-bottom: 10px; font-size: 15px; color: var(--body-text); }
     .check-list .bullet { width: 9px; height: 9px; border-radius: 50%; background: var(--sage); flex-shrink: 0; margin-top: 8px; }
 
@@ -117,7 +129,7 @@
       <li><span class="bullet"></span> které regulační nástroje dávají smysl právě pro tebe</li>
       <li><span class="bullet"></span> kde si můžeš v běžném dni vytvořit vlastní regulační kotvy</li>
     </ul>
-    <p>Neodejdeš s univerzálním seznamem technik. Odejdeš s hlubším porozuměním tomu, jak funguje právě tvůj systém, a s konkrétní mapou, podle které se můžeš orientovat.</p>
+    <p>Neodejdeš s univerzálním seznamem technik. Odejdeš s <span class="marker">hlubším porozuměním tomu, jak funguje právě tvůj systém</span>, a s konkrétní mapou, podle které se můžeš orientovat.</p>
 
     <h2>Jak setkání probíhá</h2>
     <ol class="steps">
