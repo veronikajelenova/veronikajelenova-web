@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hloubková mapa tvého nervového systému 1:1, jednorázové 90minutové setkání s Veronikou Jelenovou, během kterého zmapujete stresové reakce a spouštěče." />
+  <title>Hloubková mapa tvého nervového systému 1:1 | Veronika Jelenová</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" /></noscript>
+
+  <style>
+    :root {
+      --white:        #FFFFFF;
+      --cream:        #FAF6F3;
+      --fuchsia:      #D4577A;
+      --fuchsia-dark: #B8456A;
+      --sage:         #6B8F7B;
+      --sage-lt:      #EDF3EF;
+      --anthracite:   #2A2A2A;
+      --body-text:    #3D3838;
+      --muted:        #6B6058;
+      --border:       #EADDD3;
+      --font: 'Inter', Calibri, system-ui, sans-serif;
+      --nav-h: 64px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); font-size: 17px; line-height: 1.7; color: var(--body-text); background: var(--white); }
+    a { color: var(--fuchsia); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    nav { position: sticky; top: 0; height: var(--nav-h); background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); z-index: 100; display: flex; align-items: center; padding: 0 28px; }
+    .nav-logo { font-size: 15px; font-weight: 500; color: var(--anthracite); text-decoration: none; }
+    .nav-logo:hover { text-decoration: none; color: var(--fuchsia); }
+    .nav-back { margin-left: 24px; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    .nav-back:hover { color: var(--fuchsia); text-decoration: none; }
+
+    main { max-width: 760px; margin: 0 auto; padding: 64px 28px 96px; }
+
+    .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--fuchsia); margin-bottom: 20px; }
+    h1 { font-size: clamp(28px, 4.2vw, 40px); font-weight: 700; color: var(--anthracite); margin-bottom: 20px; line-height: 1.25; }
+    .lead { font-size: 19px; line-height: 1.75; color: var(--anthracite); margin-bottom: 20px; }
+    p { margin-bottom: 16px; color: var(--body-text); }
+    h2 { font-size: 22px; font-weight: 700; color: var(--anthracite); margin-top: 48px; margin-bottom: 16px; }
+    strong { font-weight: 500; color: var(--anthracite); }
+
+    .check-list { list-style: none; margin: 20px 0; padding: 0; }
+    .check-list li { display: flex; gap: 12px; margin-bottom: 10px; font-size: 15px; color: var(--body-text); }
+    .check-list .bullet { width: 9px; height: 9px; border-radius: 50%; background: var(--sage); flex-shrink: 0; margin-top: 8px; }
+
+    .steps { list-style: none; counter-reset: step; margin: 24px 0; padding: 0; }
+    .steps li { position: relative; padding-left: 44px; margin-bottom: 22px; }
+    .steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--fuchsia); color: #fff; font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center; }
+    .steps li strong { display: block; color: var(--anthracite); margin-bottom: 4px; }
+
+    .note-box { background: var(--sage-lt); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin: 28px 0; font-size: 14px; color: var(--body-text); }
+    .note-box strong { color: var(--anthracite); }
+
+    .price-box { background: var(--cream); border: 2px solid var(--fuchsia); border-radius: 14px; padding: 36px; margin: 48px 0 32px; text-align: center; }
+    .price-box h3 { font-size: 20px; color: var(--anthracite); margin-bottom: 4px; }
+    .price-box .sub { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .price-box ul { list-style: none; margin: 0 auto 24px; text-align: left; max-width: 320px; padding: 0; }
+    .price-box ul li { padding-left: 20px; position: relative; font-size: 14px; color: var(--body-text); margin-bottom: 8px; }
+    .price-box ul li::before { content: ''; position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--sage); }
+    .price-box .price { font-size: 30px; font-weight: 700; color: var(--fuchsia); margin-bottom: 20px; }
+
+    .btn-cta { display: inline-block; background: var(--fuchsia); color: #fff; font-size: 15px; font-weight: 500; padding: 14px 34px; border-radius: 50px; border: none; cursor: pointer; transition: background .2s, transform .2s; text-decoration: none; }
+    .btn-cta:hover { background: var(--fuchsia-dark); transform: scale(1.05); color: #fff; text-decoration: none; }
+
+    .faq-link { margin-top: 48px; font-size: 14px; color: var(--muted); }
+
+    .disclaimer { margin-top: 40px; padding: 18px 22px; background: var(--cream); border: 1px solid var(--border); border-radius: 10px; font-size: 13px; color: var(--muted); }
+
+    footer { background: #1e1a1a; padding: 40px 0 32px; color: #b0a8a5; text-align: center; }
+    footer p { font-size: 14px; }
+    footer a { color: #b0a8a5; transition: color .25s; }
+    footer a:hover { color: var(--white); }
+    .footer-links { margin-top: 12px; font-size: 12px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+    .footer-links a { color: rgba(250,246,243,0.55); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="nav-logo">Veronika Jelenová</a>
+    <a href="/individualni-spoluprace" class="nav-back">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      Zpět na Individuální spolupráci
+    </a>
+  </nav>
+
+  <main>
+    <p class="eyebrow">Individuální spolupráce · Krok 1</p>
+    <h1>Hloubková mapa tvého nervového systému 1:1</h1>
+    <p class="lead">Zjisti do hloubky, jak tvoje tělo reaguje na stres, a co potřebuje právě tvůj systém.</p>
+
+    <p>Možná už znáš dechová cvičení, meditace nebo různé techniky na zklidnění. Jenže ne každému funguje totéž. A někdy není problém v tom, že bys neuměla „správně relaxovat". Potřebuješ nejdřív lépe rozumět tomu, co se děje právě u tebe.</p>
+    <p>Kdy se začínáš dostávat za svoji kapacitu. Co tě nejčastěji vychyluje. Jak tvoje tělo reaguje. A co mu naopak pomáhá vrátit se do větší stability.</p>
+    <p>Právě k tomu slouží Hloubková mapa tvého nervového systému 1:1.</p>
+
+    <h2>Během 90 minut společně zmapujeme</h2>
+    <ul class="check-list">
+      <li><span class="bullet"></span> jak se u tebe stres a přetížení typicky projevují</li>
+      <li><span class="bullet"></span> které situace tvůj systém nejčastěji vychylují</li>
+      <li><span class="bullet"></span> jaké první signály ti tělo vysílá ještě předtím, než je toho příliš</li>
+      <li><span class="bullet"></span> k jakým reakcím máš ve stresu největší tendenci</li>
+      <li><span class="bullet"></span> co ti pomáhá vracet se do větší stability</li>
+      <li><span class="bullet"></span> které regulační nástroje dávají smysl právě pro tebe</li>
+      <li><span class="bullet"></span> kde si můžeš v běžném dni vytvořit vlastní regulační kotvy</li>
+    </ul>
+    <p>Neodejdeš s univerzálním seznamem technik. Odejdeš s hlubším porozuměním tomu, jak funguje právě tvůj systém, a s konkrétní mapou, podle které se můžeš orientovat.</p>
+
+    <h2>Jak setkání probíhá</h2>
+    <ol class="steps">
+      <li><strong>Nejdřív vyplníš podrobný dotazník.</strong> Ještě před naším setkáním se podíváme na tvoje fungování v širších souvislostech. Díky tomu během společného času nemusíme začínat úplně od nuly.</li>
+      <li><strong>Potkáme se na 90 minut 1:1.</strong> Budeme společně hledat souvislosti mezi tím, co prožíváš, jak reaguješ a co ti pomáhá.</li>
+      <li><strong>Dostaneš svoji osobní mapu.</strong> Po konzultaci ode mě dostaneš stručné shrnutí, ke kterému se můžeš vracet: moje typické spouštěče, moje první signály přetížení, moje automatické reakce, co mi pomáhá, moje regulační kotvy.</li>
+    </ol>
+
+    <h2>Hloubková mapa je pro tebe, pokud…</h2>
+    <ul class="check-list">
+      <li><span class="bullet"></span> často jedeš dál, i když už cítíš, že je toho moc</li>
+      <li><span class="bullet"></span> zastavíš se až ve chvíli, kdy jsi úplně vyčerpaná</li>
+      <li><span class="bullet"></span> někdy tě stres zahltí a nevíš, co se sebou</li>
+      <li><span class="bullet"></span> střídáš období velkého výkonu a následného propadu</li>
+      <li><span class="bullet"></span> máš načteno hodně informací, ale těžko je převádíš do běžného života</li>
+      <li><span class="bullet"></span> nebo jednoduše chceš začít lépe rozumět sobě a svým reakcím</li>
+    </ul>
+
+    <div class="note-box">
+      <strong>Byla jsi na mém webináři?</strong><br />
+      Pro účastnice webináře mám připravenou speciální cenu 1 190 Kč. Použij odkaz nebo kód, který jsi ode mě dostala po webináři.
+    </div>
+
+    <div class="price-box">
+      <h3>Hloubková mapa tvého nervového systému 1:1</h3>
+      <p class="sub">90 minut individuálně se mnou</p>
+      <ul>
+        <li>podrobný vstupní dotazník</li>
+        <li>osobní shrnutí</li>
+        <li>doporučení dalších kroků</li>
+      </ul>
+      <p class="price">2 000 Kč</p>
+      <a href="/?sluzba=hloubkova-mapa#kontakt" class="btn-cta">Chci svoji mapu</a>
+    </div>
+
+    <p class="faq-link">Zajímá tě, jestli je tahle varianta pro tebe ta pravá, nebo máš jiné otázky? Podívej se na <a href="/individualni-spoluprace#faq">časté otázky</a>.</p>
+
+    <div class="disclaimer">
+      Tato služba má edukativní a rozvojový charakter a nenahrazuje psychoterapii, diagnostiku ani zdravotní péči. Podrobnosti najdete v <a href="/obchodni-podminky">obchodních podmínkách</a>.
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Veronika Jelenová &nbsp;|&nbsp; Regulace nervové soustavy</p>
+    <div class="footer-links">
+      <a href="/individualni-spoluprace">Individuální spolupráce</a>
+      <a href="/zasady-ochrany-osobnich-udaju">Ochrana osobních údajů</a>
+      <a href="/obchodni-podminky">Obchodní podmínky</a>
+    </div>
+  </footer>
+
+</body>
+</html>

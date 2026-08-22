@@ -645,12 +645,13 @@
     <div class="container">
       <p class="section-label">Možnosti spolupráce</p>
       <div class="cards">
-        <div class="card">
+        <a class="card card-link" href="/individualni-spoluprace">
           <div class="card-header">
             <span class="dot dot-fuchsia"></span>
-            <h3>Individuální konzultace</h3>
+            <h3>Individuální spolupráce</h3>
           </div>
-        </div>
+          <p>Hloubková mapa, práce na jedné změně nebo tříměsíční doprovázení. Klikněte a vyberte si podle toho, co potřebujete.</p>
+        </a>
         <div class="card">
           <div class="card-header">
             <span class="dot dot-fuchsia"></span>
@@ -702,7 +703,7 @@
         <div>
           <p class="chips-label">Mám zájem o</p>
           <div class="chips">
-            <button type="button" class="chip" onclick="toggleChip(this)">Individuální konzultaci</button>
+            <button type="button" class="chip" onclick="toggleChip(this)">Individuální spolupráci</button>
             <button type="button" class="chip" onclick="toggleChip(this)">Přednášku</button>
             <button type="button" class="chip" onclick="toggleChip(this)">Workshop</button>
             <button type="button" class="chip" onclick="toggleChip(this)">Firemní workshop</button>
@@ -732,6 +733,20 @@
       const active = [...document.querySelectorAll('.chip.active')].map(c => c.textContent).join(', ');
       document.getElementById('zajem-hidden').value = active;
     }
+
+    (function prefillFromOfferPage() {
+      const labels = {
+        'hloubkova-mapa': 'Hloubková mapa tvého nervového systému 1:1 (2 000 Kč)',
+        'zmena-ktera-vydrzi': 'Změna, která vydrží (6 týdnů, 9 500 Kč)',
+        'regulace-v-praxi': 'Regulace v praxi 1:1 (3 měsíce, 20 000 Kč)'
+      };
+      const sluzba = new URLSearchParams(window.location.search).get('sluzba');
+      if (!sluzba || !labels[sluzba]) return;
+      const textarea = document.getElementById('message');
+      if (textarea) textarea.value = 'Mám zájem o: ' + labels[sluzba] + '\n\n';
+      const chip = [...document.querySelectorAll('.chip')].find(c => c.textContent.trim() === 'Individuální spolupráci');
+      if (chip) toggleChip(chip);
+    })();
   </script>
 
 </body>

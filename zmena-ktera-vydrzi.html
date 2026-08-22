@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Změna, která vydrží: 6 týdnů individuální spolupráce s Veronikou Jelenovou zaměřených na jednu konkrétní změnu, kterou chcete skutečně dostat do svého života." />
+  <title>Změna, která vydrží | Veronika Jelenová</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" /></noscript>
+
+  <style>
+    :root {
+      --white:        #FFFFFF;
+      --cream:        #FAF6F3;
+      --fuchsia:      #D4577A;
+      --fuchsia-dark: #B8456A;
+      --sage:         #6B8F7B;
+      --sage-lt:      #EDF3EF;
+      --anthracite:   #2A2A2A;
+      --body-text:    #3D3838;
+      --muted:        #6B6058;
+      --border:       #EADDD3;
+      --font: 'Inter', Calibri, system-ui, sans-serif;
+      --nav-h: 64px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); font-size: 17px; line-height: 1.7; color: var(--body-text); background: var(--white); }
+    a { color: var(--fuchsia); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    nav { position: sticky; top: 0; height: var(--nav-h); background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); z-index: 100; display: flex; align-items: center; padding: 0 28px; }
+    .nav-logo { font-size: 15px; font-weight: 500; color: var(--anthracite); text-decoration: none; }
+    .nav-logo:hover { text-decoration: none; color: var(--fuchsia); }
+    .nav-back { margin-left: 24px; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    .nav-back:hover { color: var(--fuchsia); text-decoration: none; }
+
+    main { max-width: 760px; margin: 0 auto; padding: 64px 28px 96px; }
+
+    .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--fuchsia); margin-bottom: 20px; }
+    h1 { font-size: clamp(28px, 4.2vw, 40px); font-weight: 700; color: var(--anthracite); margin-bottom: 20px; line-height: 1.25; }
+    .lead { font-size: 19px; line-height: 1.75; color: var(--anthracite); margin-bottom: 20px; }
+    p { margin-bottom: 16px; color: var(--body-text); }
+    h2 { font-size: 22px; font-weight: 700; color: var(--anthracite); margin-top: 48px; margin-bottom: 16px; }
+    h3 { font-size: 17px; font-weight: 700; color: var(--anthracite); margin-top: 28px; margin-bottom: 10px; }
+    strong { font-weight: 500; color: var(--anthracite); }
+
+    blockquote.pull { border-left: 3px solid var(--sage); padding: 4px 0 4px 24px; margin: 28px 0; font-style: italic; font-size: 17px; color: var(--anthracite); }
+
+    .check-list { list-style: none; margin: 20px 0; padding: 0; }
+    .check-list li { display: flex; gap: 12px; margin-bottom: 10px; font-size: 15px; color: var(--body-text); }
+    .check-list .bullet { width: 9px; height: 9px; border-radius: 50%; background: var(--sage); flex-shrink: 0; margin-top: 8px; }
+
+    .steps { list-style: none; counter-reset: step; margin: 24px 0; padding: 0; }
+    .steps li { position: relative; padding-left: 44px; margin-bottom: 22px; }
+    .steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--fuchsia); color: #fff; font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center; }
+    .steps li strong { display: block; color: var(--anthracite); margin-bottom: 4px; }
+
+    .includes { list-style: none; margin: 20px 0; padding: 0; }
+    .includes li { padding-left: 20px; position: relative; font-size: 15px; color: var(--body-text); margin-bottom: 10px; }
+    .includes li::before { content: ''; position: absolute; left: 0; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--sage); }
+
+    .price-box { background: var(--cream); border: 2px solid var(--fuchsia); border-radius: 14px; padding: 36px; margin: 48px 0 32px; text-align: center; }
+    .price-box h3 { font-size: 20px; color: var(--anthracite); margin-bottom: 4px; margin-top: 0; }
+    .price-box .sub { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .price-box ul { list-style: none; margin: 0 auto 24px; text-align: left; max-width: 320px; padding: 0; }
+    .price-box ul li { padding-left: 20px; position: relative; font-size: 14px; color: var(--body-text); margin-bottom: 8px; }
+    .price-box ul li::before { content: ''; position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--sage); }
+    .price-box .price { font-size: 30px; font-weight: 700; color: var(--fuchsia); margin-bottom: 20px; }
+
+    .btn-cta { display: inline-block; background: var(--fuchsia); color: #fff; font-size: 15px; font-weight: 500; padding: 14px 34px; border-radius: 50px; border: none; cursor: pointer; transition: background .2s, transform .2s; text-decoration: none; }
+    .btn-cta:hover { background: var(--fuchsia-dark); transform: scale(1.05); color: #fff; text-decoration: none; }
+
+    .faq-link { margin-top: 48px; font-size: 14px; color: var(--muted); }
+
+    .disclaimer { margin-top: 40px; padding: 18px 22px; background: var(--cream); border: 1px solid var(--border); border-radius: 10px; font-size: 13px; color: var(--muted); }
+
+    footer { background: #1e1a1a; padding: 40px 0 32px; color: #b0a8a5; text-align: center; }
+    footer p { font-size: 14px; }
+    footer a { color: #b0a8a5; transition: color .25s; }
+    footer a:hover { color: var(--white); }
+    .footer-links { margin-top: 12px; font-size: 12px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+    .footer-links a { color: rgba(250,246,243,0.55); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="nav-logo">Veronika Jelenová</a>
+    <a href="/individualni-spoluprace" class="nav-back">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      Zpět na Individuální spolupráci
+    </a>
+  </nav>
+
+  <main>
+    <p class="eyebrow">Individuální spolupráce · Krok 2</p>
+    <h1>Změna, která vydrží</h1>
+    <p class="lead">6 týdnů, během kterých jednu důležitou změnu opravdu dostaneš do svého života.</p>
+
+    <p>Možná přesně víš, co chceš. Chceš začít pravidelně odpočívat. Končit práci dřív. Nastavit si hranice. Mít čas sama na sebe. Pravidelně se hýbat. Méně scrollovat. Změnit svůj ranní nebo večerní rytmus. Přestat být neustále dostupná. Nebo jednoduše přestat žít způsobem, o kterém už dlouho víš, že ti nevyhovuje.</p>
+    <p>Možná jsi už několikrát začala. A potom přišel náročnější týden. Únava. Práce. Děti. Stres. Výjimka. A najednou jsi byla zpátky tam, kde předtím.</p>
+    <p>Problém často není v tom, že neumíš začít. Problém je vytvořit změnu, která dokáže existovat i v tvém skutečném životě. Ne jen v ideálním pondělí.</p>
+    <blockquote class="pull">
+      Nejde o perfektní návyk. Jde o změnu, ke které se umíš vracet.
+    </blockquote>
+    <p>V téhle spolupráci nebudeme stavět změnu na disciplíně a vůli. Budeme ji postupně upravovat tak, aby respektovala tvoji kapacitu, tvůj reálný den, tvůj nervový systém, tvoje automatické reakce a život, který skutečně žiješ.</p>
+    <p>Protože udržitelná změna neznamená „už nikdy nevypadnu". Znamená „když vypadnu, vím, jak se vrátit".</p>
+
+    <h2>Nestačí vědět, co chceš dělat jinak</h2>
+    <p>Potřebujeme zjistit, jak se chceš ve svém životě cítit. Za spoustou našich cílů je ve skutečnosti pocit.</p>
+    <p>Řekneš: „Chci méně pracovat." Ale možná ve skutečnosti chceš cítit: mám čas, nemusím pořád spěchat, můžu vypnout, nemusím si svoji hodnotu dokazovat výkonem.</p>
+    <p>Řekneš: „Chci mít lepší hranice." Ale pod tím může být: chci se cítit bezpečně i ve chvíli, kdy řeknu ne.</p>
+    <p>Řekneš: „Chci se o sebe víc starat." A možná toužíš po pocitu: jsem pro sebe důležitá.</p>
+    <p>Proto se nebudeme ptát jen „co chceš změnit". Budeme se ptát také, jak se chceš ve svém životě cítit. A potom začneme hledat malé konkrétní situace, ve kterých tento pocit můžeš začít poznávat už dnes.</p>
+
+    <h2>Moje práce se změnou má 4 kroky</h2>
+    <ol class="steps">
+      <li><strong>Mapa.</strong> Nejdřív potřebujeme pochopit, co se děje dnes. Jaký je současný vzorec? Kdy se spouští? Co ho udržuje? Co ti změnu obvykle překazí?</li>
+      <li><strong>Pocit.</strong> Jak se chceš místo toho cítit? Co si od změny ve skutečnosti slibuješ? Jak tento stav poznáš ve svém těle?</li>
+      <li><strong>Malý krok.</strong> Jak vypadá nejmenší konkrétní změna, kterou dokážeš opravdu udělat? Ne pro tvůj ideální den, ale pro tvoje skutečné úterý, kdy máš práce nad hlavu a energii na polovinu.</li>
+      <li><strong>Integrace.</strong> Zkoušíš, pozoruješ. Něco funguje, něco ne. A společně to upravujeme, dokud postupně nevytvoříš způsob, který může být opravdu tvůj.</li>
+    </ol>
+
+    <h2>Jak probíhá 6týdenní spolupráce</h2>
+    <h3>1× 90 minut, mapa změny</h3>
+    <p>Pojmenujeme jednu hlavní změnu, na které chceš pracovat. Podíváme se na současný vzorec, překážky, spouštěče a na to, co si od změny skutečně přeješ.</p>
+    <h3>4× 60 minut, individuální práce</h3>
+    <p>Během dalších týdnů budeme změnu postupně zavádět, testovat a upravovat podle toho, co se skutečně děje ve tvém životě.</p>
+    <h3>Pravidelné check-iny</h3>
+    <p>Mezi setkáními budeme zachytávat, co fungovalo, kde ses zasekla, co bylo moc a co potřebujeme upravit.</p>
+    <h3>Osobní mapa změny</h3>
+    <p>Budeš mít jasně sepsané: co měním, proč to měním, jak se chci cítit, jak vypadá moje minimální verze změny, co jsou moje nejčastější překážky, co udělám, když vypadnu, a jak se ke změně vracím.</p>
+    <h3>Přístup do uzavřené komunity</h3>
+    <p>Protože změna se dělá mnohem hůř v izolaci. Během spolupráce budeš mít přístup do společného prostoru, kde můžeš zůstávat v kontaktu s tématem, sdílet zkušenosti a vidět, že ani ostatní nedělají změnu dokonale.</p>
+
+    <h2>Pro koho je Změna, která vydrží</h2>
+    <p>Pro tebe, pokud si říkáš: „Já vlastně vím, co bych potřebovala. Jen to neumím dlouhodobě dělat."</p>
+    <ul class="check-list">
+      <li><span class="bullet"></span> Máš za sebou spoustu začátků</li>
+      <li><span class="bullet"></span> Často funguješ stylem všechno, nebo nic</li>
+      <li><span class="bullet"></span> Změna ti funguje pár dní nebo týdnů a potom ji převálcuje realita</li>
+      <li><span class="bullet"></span> Už nechceš další plán, chceš si vytvořit způsob, který funguje právě pro tebe</li>
+    </ul>
+
+    <div class="price-box">
+      <h3>Změna, která vydrží</h3>
+      <p class="sub">6 týdnů individuální spolupráce</p>
+      <ul>
+        <li>1× 90 minut vstupní setkání</li>
+        <li>4× 60 minut individuální práce</li>
+        <li>pravidelné check-iny</li>
+        <li>osobní mapa změny</li>
+        <li>materiály a doporučení</li>
+        <li>přístup do uzavřené komunity během programu</li>
+      </ul>
+      <p class="price">9 500 Kč</p>
+      <a href="/?sluzba=zmena-ktera-vydrzi#kontakt" class="btn-cta">Chci zavést změnu do života</a>
+    </div>
+
+    <p class="faq-link">Zajímá tě, jestli je tahle varianta pro tebe ta pravá, nebo máš jiné otázky? Podívej se na <a href="/individualni-spoluprace#faq">časté otázky</a>.</p>
+
+    <div class="disclaimer">
+      Tato služba má edukativní a rozvojový charakter a nenahrazuje psychoterapii, diagnostiku ani zdravotní péči. Podrobnosti najdete v <a href="/obchodni-podminky">obchodních podmínkách</a>.
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Veronika Jelenová &nbsp;|&nbsp; Regulace nervové soustavy</p>
+    <div class="footer-links">
+      <a href="/individualni-spoluprace">Individuální spolupráce</a>
+      <a href="/zasady-ochrany-osobnich-udaju">Ochrana osobních údajů</a>
+      <a href="/obchodni-podminky">Obchodní podmínky</a>
+    </div>
+  </footer>
+
+</body>
+</html>

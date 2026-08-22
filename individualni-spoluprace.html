@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Individuální spolupráce s Veronikou Jelenovou. Pochopte svůj nervový systém a vytvořte si udržitelnou změnu, na míru tomu, kde právě jste." />
+  <title>Individuální spolupráce | Veronika Jelenová</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" /></noscript>
+
+  <style>
+    :root {
+      --white:        #FFFFFF;
+      --cream:        #FAF6F3;
+      --fuchsia:      #D4577A;
+      --fuchsia-dark: #B8456A;
+      --sage:         #6B8F7B;
+      --sage-lt:      #EDF3EF;
+      --anthracite:   #2A2A2A;
+      --body-text:    #3D3838;
+      --muted:        #6B6058;
+      --border:       #EADDD3;
+      --font: 'Inter', Calibri, system-ui, sans-serif;
+      --nav-h: 64px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--body-text);
+      background: var(--white);
+    }
+    a { color: var(--fuchsia); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      height: var(--nav-h);
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      padding: 0 28px;
+    }
+    .nav-logo { font-size: 15px; font-weight: 500; color: var(--anthracite); text-decoration: none; }
+    .nav-logo:hover { text-decoration: none; color: var(--fuchsia); }
+    .nav-back { margin-left: 24px; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    .nav-back:hover { color: var(--fuchsia); text-decoration: none; }
+
+    main { max-width: 760px; margin: 0 auto; padding: 64px 28px 96px; }
+
+    .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--fuchsia); margin-bottom: 20px; }
+    h1 { font-size: clamp(30px, 4.5vw, 44px); font-weight: 700; color: var(--anthracite); margin-bottom: 20px; line-height: 1.2; }
+    .lead { font-size: 19px; line-height: 1.75; color: var(--anthracite); margin-bottom: 20px; }
+    .lead strong { color: var(--fuchsia); }
+    p { margin-bottom: 16px; color: var(--body-text); }
+    h2 { font-size: 24px; font-weight: 700; color: var(--anthracite); margin-top: 56px; margin-bottom: 16px; }
+    strong { font-weight: 500; color: var(--anthracite); }
+
+    blockquote.pull { border-left: 3px solid var(--sage); padding: 4px 0 4px 24px; margin: 32px 0; font-style: italic; font-size: 17px; color: var(--anthracite); }
+
+    /* OFFER CARDS */
+    .offer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 28px 0 8px; }
+    .offer-card { display: block; background: var(--cream); border: 1px solid var(--border); border-radius: 12px; padding: 26px 22px; text-decoration: none; transition: transform .2s, border-color .2s; }
+    .offer-card:hover { transform: scale(1.02); border-color: var(--sage); text-decoration: none; }
+    .offer-card .dot { width: 13px; height: 13px; border-radius: 50%; background: var(--fuchsia); margin-bottom: 14px; }
+    .offer-card h3 { font-size: 16px; font-weight: 700; color: var(--anthracite); margin-bottom: 8px; line-height: 1.35; }
+    .offer-card p { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 14px; }
+    .offer-card .price { font-size: 15px; font-weight: 700; color: var(--fuchsia); display: block; margin-bottom: 14px; }
+    .offer-card .btn-mini { display: inline-block; background: var(--fuchsia); color: #fff; font-size: 13px; font-weight: 500; padding: 9px 18px; border-radius: 50px; }
+    .offer-card:hover .btn-mini { background: var(--fuchsia-dark); }
+
+    /* RULE LIST */
+    .rule-list { margin: 24px 0 8px; }
+    .rule-list .rule { margin-bottom: 14px; padding: 16px 20px; background: var(--cream); border-radius: 10px; border: 1px solid var(--border); }
+    .rule-list .rule p:first-child { color: var(--muted); font-size: 14px; margin-bottom: 4px; }
+    .rule-list .rule p:last-child { color: var(--fuchsia); font-weight: 700; margin-bottom: 0; }
+    .rule-list .rule a { color: var(--fuchsia); }
+
+    .center { text-align: center; }
+    .btn-cta { display: inline-block; background: var(--fuchsia); color: #fff; font-size: 15px; font-weight: 500; padding: 14px 34px; border-radius: 50px; border: none; cursor: pointer; transition: background .2s, transform .2s; text-decoration: none; margin-top: 8px; }
+    .btn-cta:hover { background: var(--fuchsia-dark); transform: scale(1.05); color: #fff; text-decoration: none; }
+
+    /* FAQ */
+    .faq-item { margin-bottom: 26px; }
+    .faq-item h3 { font-size: 16px; font-weight: 700; color: var(--anthracite); margin-bottom: 6px; }
+    .faq-item p { font-size: 15px; color: var(--muted); margin-bottom: 0; }
+
+    .disclaimer { margin-top: 56px; padding: 20px 24px; background: var(--cream); border: 1px solid var(--border); border-radius: 10px; font-size: 13px; color: var(--muted); }
+
+    /* FOOTER */
+    footer { background: #1e1a1a; padding: 40px 0 32px; color: #b0a8a5; text-align: center; }
+    footer p { font-size: 14px; }
+    footer a { color: #b0a8a5; transition: color .25s; }
+    footer a:hover { color: var(--white); }
+    .footer-links { margin-top: 12px; font-size: 12px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+    .footer-links a { color: rgba(250,246,243,0.55); }
+
+    @media (max-width: 720px) {
+      .offer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="nav-logo">Veronika Jelenová</a>
+    <a href="/" class="nav-back">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      Zpět na web
+    </a>
+  </nav>
+
+  <main>
+    <p class="eyebrow">Individuální spolupráce</p>
+    <h1>Pochop svůj nervový systém. Změň způsob, jak funguješ.</h1>
+    <p class="lead">A začni vytvářet život, ve kterém se chceš opravdu dobře cítit.</p>
+
+    <p>Možná už toho o sobě víš hodně.</p>
+    <p>Víš, že potřebuješ víc odpočívat. Že nechceš být pořád ve stresu. Že potřebuješ lepší hranice. Že nechceš všechno zvládat silou. Že bys chtěla zpomalit, víc vnímat sebe a dělat věci jinak.</p>
+    <p>A přesto se znovu vracíš ke stejným vzorcům.</p>
+    <p>Ne proto, že bys nevěděla dost. Ale proto, že vědět, co chceš změnit, ještě neznamená umět tu změnu skutečně žít.</p>
+
+    <p>V mojí práci propojuji porozumění vlastnímu nervovému systému s konkrétní změnou v každodenním životě. Nejde mi o to dát ti další seznam věcí, které bys „měla dělat". Chci ti pomoct pochopit:</p>
+    <blockquote class="pull">
+      Co se v tobě děje. Co tvůj systém potřebuje. Jak se chceš ve svém životě cítit. A jak se k tomu postupně dostávat způsobem, který je pro tebe skutečně udržitelný.
+    </blockquote>
+
+    <h2>Kde právě jsi?</h2>
+    <p>Vyberte si podle toho, co teď potřebujete.</p>
+
+    <div class="offer-grid">
+      <a class="offer-card" href="/hloubkova-mapa">
+        <span class="dot"></span>
+        <h3>Hloubková mapa tvého nervového systému 1:1</h3>
+        <p>Jednorázové 90minutové setkání. Zmapujeme tvoje stresové reakce, spouštěče a to, co ti pomáhá vracet se do stability.</p>
+        <span class="price">2 000 Kč</span>
+        <span class="btn-mini">Chci svoji mapu</span>
+      </a>
+      <a class="offer-card" href="/zmena-ktera-vydrzi">
+        <span class="dot"></span>
+        <h3>Změna, která vydrží</h3>
+        <p>6 týdnů zaměřených na jednu konkrétní změnu, kterou chceš skutečně dostat do svého života, i v běžném týdnu.</p>
+        <span class="price">9 500 Kč</span>
+        <span class="btn-mini">Chci zavést změnu</span>
+      </a>
+      <a class="offer-card" href="/regulace-v-praxi">
+        <span class="dot"></span>
+        <h3>Regulace v praxi 1:1</h3>
+        <p>3 měsíce intenzivní individuální spolupráce. Poznáváš svůj systém přímo v reálném životě a vytváříš nový způsob fungování.</p>
+        <span class="price">20 000 Kč</span>
+        <span class="btn-mini">Chci 3 měsíce spolupráce</span>
+      </a>
+    </div>
+
+    <h2>A co když nevíš, která varianta je pro tebe?</h2>
+    <p>Použij jednoduché pravidlo.</p>
+    <div class="rule-list">
+      <div class="rule">
+        <p>Chci pochopit, co se se mnou děje.</p>
+        <p>Začni <a href="/hloubkova-mapa">Hloubkovou mapou</a>.</p>
+      </div>
+      <div class="rule">
+        <p>Mám jednu konkrétní věc, kterou chci konečně změnit.</p>
+        <p>Vyber <a href="/zmena-ktera-vydrzi">Změnu, která vydrží</a>.</p>
+      </div>
+      <div class="rule">
+        <p>Chci se několik měsíců věnovat sobě a změnit širší způsob svého fungování.</p>
+        <p>Vyber <a href="/regulace-v-praxi">Regulaci v praxi 1:1</a>.</p>
+      </div>
+    </div>
+    <p>Nemusíš začínat největším programem. Klidně začni jedním setkáním a uvidíš, co bude dávat smysl potom.</p>
+    <p>Nehledáme další způsob, jak na sebe víc tlačit. Hledáme způsob, jak sobě víc rozumět. Vnímat svoje signály dřív. Poznat svoje automatické vzorce. Vytvořit změnu, kterou nemusíš držet silou. A postupně si dovolovat žít svůj život tak, aby ses v něm nejen dobře „vedla", ale aby ses v něm dobře cítila.</p>
+
+    <div class="center">
+      <a href="/#kontakt" class="btn-cta">Vybrat si spolupráci</a>
+    </div>
+
+    <h2 id="faq">Časté otázky</h2>
+    <div class="faq-item">
+      <h3>Musím už něco vědět o nervovém systému?</h3>
+      <p>Ne. Nemusíš znát žádnou teorii ani vědět, jaký „typ" nervového systému máš. Budeme pracovat s tím, co reálně zažíváš a pozoruješ ve svém životě.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Je to terapie?</h3>
+      <p>Ne. Moje služby mají edukativní a rozvojový charakter. Nenahrazují psychoterapii, psychiatrickou, psychologickou ani jinou zdravotní péči. Pokud je pro tvoji situaci vhodnější odborná zdravotní nebo terapeutická pomoc, je důležité obrátit se na příslušného odborníka.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Co když během programu zase sklouznu do starého způsobu fungování?</h3>
+      <p>Počítáme s tím. Cílem není nikdy nevypadnout, právě naopak. Jednou z důležitých částí naší práce je naučit se poznat, co se stalo, a jak se k sobě a ke změně znovu vrátit bez pocitu, že musíš začínat úplně od začátku.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Musím všechno dělat dokonale?</h3>
+      <p>Ne. Dokonalost není podmínkou změny. Mnohem víc mě zajímá, co je dlouhodobě proveditelné v tvém skutečném životě.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Probíhají setkání online?</h3>
+      <p>Setkání probíhají buď online přes Google Meet, nebo osobně v Praze, podle domluvy.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Co když nevím, jestli je pro mě spolupráce vhodná?</h3>
+      <p>Pokud si nejsi jistá, začni Hloubkovou mapou 1:1. Je to nejjednodušší způsob, jak se společně podívat na tvoji situaci a zjistit, co by pro tebe mohlo být dobrým dalším krokem.</p>
+    </div>
+
+    <p style="margin-top: 40px;">Začni tam, kde právě jsi. Nemusíš změnit celý život najednou. Někdy stačí nejdřív pochopit jeden vzorec, udělat jeden malý krok, zažít jednu novou zkušenost. A právě odtud se může začít skládat něco mnohem většího.</p>
+
+    <div class="disclaimer">
+      Všechny služby mají edukativní a rozvojový charakter a nenahrazují psychoterapii, diagnostiku ani zdravotní péči. Podrobnosti najdete v <a href="/obchodni-podminky">obchodních podmínkách</a>.
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Veronika Jelenová &nbsp;|&nbsp; Regulace nervové soustavy</p>
+    <div class="footer-links">
+      <a href="/#spoluprace">Zpět na Možnosti spolupráce</a>
+      <a href="/zasady-ochrany-osobnich-udaju">Ochrana osobních údajů</a>
+      <a href="/obchodni-podminky">Obchodní podmínky</a>
+    </div>
+  </footer>
+
+</body>
+</html>
