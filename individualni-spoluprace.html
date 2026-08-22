@@ -75,7 +75,16 @@
     h2 { font-size: 24px; font-weight: 700; color: var(--anthracite); margin-top: 56px; margin-bottom: 16px; }
     strong { font-weight: 500; color: var(--anthracite); }
 
-    blockquote.pull { border-left: 3px solid var(--sage); padding: 4px 0 4px 24px; margin: 32px 0; font-style: italic; font-size: 17px; color: var(--anthracite); }
+    blockquote.pull {
+      border-left: none;
+      margin: 36px 0;
+      padding: 20px 28px;
+      font-style: italic;
+      font-size: 18px;
+      color: var(--anthracite);
+      background: rgba(212, 87, 122, 0.16);
+      border-radius: 6px 34px 10px 30px / 22px 6px 26px 10px;
+    }
 
     /* ── RUČNĚ KRESLENÉ ZVÝRAZNĚNÍ (styl webináře) ── */
     .marker {
@@ -88,9 +97,6 @@
     }
     .hand-underline { position: relative; display: inline-block; }
     .hand-underline svg { position: absolute; left: -2%; right: -2%; bottom: -0.22em; width: 104%; height: 0.5em; overflow: visible; }
-    .hand-circle-block { position: relative; margin: 40px 0; }
-    .hand-circle-block svg { position: absolute; left: -5%; top: -14%; width: 110%; height: 132%; overflow: visible; pointer-events: none; }
-    .hand-circle-block blockquote.pull { position: relative; border-left: none; margin: 0; padding: 22px 34px; font-size: 18px; }
 
     /* OFFER CARDS */
     .offer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 28px 0 8px; }
@@ -155,12 +161,9 @@
     <p>Ne proto, že bys nevěděla dost. Ale proto, že vědět, co chceš změnit, ještě neznamená umět tu změnu skutečně žít.</p>
 
     <p>V mojí práci propojuji porozumění vlastnímu nervovému systému s konkrétní změnou v každodenním životě. Nejde mi o to dát ti další seznam věcí, které bys „měla dělat". Chci ti pomoct pochopit:</p>
-    <div class="hand-circle-block">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M 7,17 C 2,6 28,-3 50,0 C 75,-4 101,5 95,21 C 101,46 99,79 94,89 C 99,99 71,104 50,101 C 26,105 1,97 5,85 C -2,69 1,33 7,17 Z" fill="none" stroke="#D4577A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <blockquote class="pull">
-        Co se v tobě děje. Co tvůj systém potřebuje. Jak se chceš ve svém životě cítit. A jak se k tomu postupně dostávat způsobem, který je pro tebe skutečně udržitelný.
-      </blockquote>
-    </div>
+    <blockquote class="pull">
+      Co se v tobě děje. Co tvůj systém potřebuje. Jak se chceš ve svém životě cítit. A jak se k tomu postupně dostávat způsobem, který je pro tebe skutečně udržitelný.
+    </blockquote>
 
     <h2>Kde právě jsi?</h2>
     <p>Vyberte si podle toho, co teď potřebujete.</p>
@@ -203,6 +206,10 @@
       <div class="rule">
         <p>Chci se několik měsíců věnovat sobě a změnit širší způsob svého fungování.</p>
         <p>Vyber <a href="/regulace-v-praxi">Regulaci v praxi 1:1</a>.</p>
+      </div>
+      <div class="rule">
+        <p>Nevím, co přesně potřebuju.</p>
+        <p><a href="/?sluzba=uvodni-hovor#kontakt">Zarezervuj si 15minutový hovor zdarma</a> a pojďme si spolu popovídat, jaká spolupráce by dávala smysl.</p>
       </div>
     </div>
     <p>Nemusíš začínat největším programem. Klidně začni jedním setkáním a uvidíš, co bude dávat smysl potom.</p>

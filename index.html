@@ -187,9 +187,6 @@
       transform: rotate(-2.2deg);
       display: inline-block;
     }
-    .hand-circle-block { position: relative; margin: 32px 0; }
-    .hand-circle-block svg { position: absolute; left: -5%; top: -12%; width: 110%; height: 128%; overflow: visible; pointer-events: none; }
-    .hand-circle-block > blockquote { position: relative; margin: 0; padding: 22px 30px; }
 
     /* ── BIO QUOTE ── */
     .bio {
@@ -736,7 +733,10 @@
         <div>
           <p class="chips-label">Mám zájem o</p>
           <div class="chips">
-            <button type="button" class="chip" onclick="toggleChip(this)">Individuální spolupráci</button>
+            <button type="button" class="chip" onclick="toggleChip(this)">Hloubkovou mapu</button>
+            <button type="button" class="chip" onclick="toggleChip(this)">Změnu, která vydrží</button>
+            <button type="button" class="chip" onclick="toggleChip(this)">Regulaci v praxi 1:1</button>
+            <button type="button" class="chip" onclick="toggleChip(this)">Úvodní hovor zdarma</button>
             <button type="button" class="chip" onclick="toggleChip(this)">Přednášku</button>
             <button type="button" class="chip" onclick="toggleChip(this)">Workshop</button>
             <button type="button" class="chip" onclick="toggleChip(this)">Firemní workshop</button>
@@ -769,16 +769,18 @@
     }
 
     (function prefillFromOfferPage() {
-      const labels = {
-        'hloubkova-mapa': 'Hloubková mapa tvého nervového systému 1:1 (2 000 Kč)',
-        'zmena-ktera-vydrzi': 'Změna, která vydrží (6 týdnů, 9 500 Kč)',
-        'regulace-v-praxi': 'Regulace v praxi 1:1 (3 měsíce, 20 000 Kč)'
+      const offers = {
+        'hloubkova-mapa': { chip: 'Hloubkovou mapu', text: 'Hloubková mapa tvého nervového systému 1:1 (2 000 Kč)' },
+        'zmena-ktera-vydrzi': { chip: 'Změnu, která vydrží', text: 'Změna, která vydrží (6 týdnů, 9 500 Kč)' },
+        'regulace-v-praxi': { chip: 'Regulaci v praxi 1:1', text: 'Regulace v praxi 1:1 (3 měsíce, 20 000 Kč)' },
+        'uvodni-hovor': { chip: 'Úvodní hovor zdarma', text: 'Úvodní hovor zdarma (15 min)' }
       };
       const sluzba = new URLSearchParams(window.location.search).get('sluzba');
-      if (!sluzba || !labels[sluzba]) return;
+      const offer = offers[sluzba];
+      if (!offer) return;
       const textarea = document.getElementById('message');
-      if (textarea) textarea.value = 'Mám zájem o: ' + labels[sluzba] + '\n\n';
-      const chip = [...document.querySelectorAll('.chip')].find(c => c.textContent.trim() === 'Individuální spolupráci');
+      if (textarea) textarea.value = 'Mám zájem o: ' + offer.text + '\n\n';
+      const chip = [...document.querySelectorAll('.chip')].find(c => c.textContent.trim() === offer.chip);
       if (chip) toggleChip(chip);
     })();
   </script>
