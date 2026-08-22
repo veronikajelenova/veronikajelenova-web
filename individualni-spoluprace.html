@@ -98,6 +98,22 @@
     .hand-underline { position: relative; display: inline-block; }
     .hand-underline svg { position: absolute; left: -2%; right: -2%; bottom: -0.22em; width: 104%; height: 0.5em; overflow: visible; }
 
+    .free-call-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      background: var(--cream);
+      border: 2px solid var(--fuchsia);
+      border-radius: 14px;
+      padding: 22px 28px;
+      margin: 24px 0 32px;
+    }
+    .free-call-banner .fcb-text strong { display: block; font-size: 16px; color: var(--anthracite); margin-bottom: 4px; }
+    .free-call-banner .fcb-text span { font-size: 14px; color: var(--muted); }
+    .free-call-banner .btn-cta { flex-shrink: 0; margin-top: 0; white-space: nowrap; }
+
     /* OFFER CARDS */
     .offer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 28px 0 8px; }
     .offer-card { display: block; background: var(--cream); border: 1px solid var(--border); border-radius: 12px; padding: 26px 22px; text-decoration: none; transition: transform .2s, border-color .2s; }
@@ -167,6 +183,14 @@
 
     <h2>Kde právě jsi?</h2>
     <p>Vyberte si podle toho, co teď potřebujete.</p>
+
+    <div class="free-call-banner">
+      <div class="fcb-text">
+        <strong>Ještě nevíš, co přesně potřebuješ?</strong>
+        <span>Klidně začni 15minutovým hovorem zdarma, popovídáme si a společně zjistíme, jaká spolupráce by dávala smysl.</span>
+      </div>
+      <a href="/?sluzba=uvodni-hovor#kontakt" class="btn-cta">Zarezervovat hovor zdarma</a>
+    </div>
 
     <div class="offer-grid">
       <a class="offer-card" href="/hloubkova-mapa">
