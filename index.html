@@ -248,6 +248,16 @@
     .text-link:hover { color: var(--fuchsia); }
     .text-link .arrow { transition: transform .2s; }
     .text-link:hover .arrow { transform: translateX(3px); }
+    .hero-webinar-link {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .hero-webinar-link-sub {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--body);
+    }
 
     .hero-photo-wrap {
       position: relative;
@@ -818,7 +828,10 @@
           </p>
           <div class="hero-cta-row">
             <a href="#spoluprace" class="btn-primary">Možnosti spolupráce</a>
-            <a href="#o-mne" class="text-link">Více o mně <span class="arrow">→</span></a>
+            <a href="/regulacni-mikroritualy-webinar" class="hero-webinar-link">
+              <span class="text-link">Přihlásit se na webinář <span class="arrow">→</span></span>
+              <span class="hero-webinar-link-sub">Regulační denní mikrorituály</span>
+            </a>
           </div>
         </div>
         <div class="hero-photo-wrap">
