@@ -1,13 +1,44 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-H3HX6JVR1Q"></script>
+  <!-- Google tag (gtag.js) - načte se až po souhlasu s cookies -->
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-H3HX6JVR1Q');
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('consent', 'default', { 'analytics_storage': 'denied' });
+
+    function loadGtagScript() {
+      if (document.getElementById('ga4-script')) return;
+      var s = document.createElement('script');
+      s.id = 'ga4-script';
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-H3HX6JVR1Q';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', 'G-H3HX6JVR1Q');
+    }
+    function cookieConsentAccept() {
+      localStorage.setItem('cookieConsent', 'accepted');
+      gtag('consent', 'update', { 'analytics_storage': 'granted' });
+      loadGtagScript();
+      var b = document.getElementById('cookie-banner');
+      if (b) b.hidden = true;
+    }
+    function cookieConsentReject() {
+      localStorage.setItem('cookieConsent', 'rejected');
+      var b = document.getElementById('cookie-banner');
+      if (b) b.hidden = true;
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      var consent = localStorage.getItem('cookieConsent');
+      var banner = document.getElementById('cookie-banner');
+      if (consent === 'accepted') {
+        gtag('consent', 'update', { 'analytics_storage': 'granted' });
+        loadGtagScript();
+      } else if (!consent && banner) {
+        banner.hidden = false;
+      }
+    });
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -127,6 +158,32 @@
     footer a:hover { color: var(--white); }
     .footer-links { margin-top: 12px; font-size: 12px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
     .footer-links a { color: rgba(250,246,243,0.55); }
+
+    /* ── COOKIE LIŠTA ── */
+    .cookie-banner {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
+      background: #FFFFFF; border-top: 1px solid #EADDD3;
+      box-shadow: 0 -4px 16px rgba(42,42,42,0.1);
+      padding: 18px 20px;
+    }
+    .cookie-banner-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    }
+    .cookie-banner p { font-size: 14px; line-height: 1.5; color: #3D3838; margin: 0; flex: 1 1 340px; }
+    .cookie-banner a { color: #D4577A; }
+    .cookie-banner-actions { display: flex; gap: 10px; flex-shrink: 0; }
+    .cookie-banner-actions button {
+      font-family: inherit; font-size: 14px; font-weight: 500; padding: 10px 22px; border-radius: 50px; cursor: pointer; transition: background .2s, transform .2s;
+    }
+    .cookie-accept { background: #D4577A; color: #fff; border: none; }
+    .cookie-accept:hover { background: #B8456A; transform: scale(1.05); }
+    .cookie-reject { background: transparent; color: #6B6058; border: 1px solid #EADDD3; }
+    .cookie-reject:hover { background: #FAF6F3; }
+    @media (max-width: 640px) {
+      .cookie-banner-inner { flex-direction: column; align-items: stretch; text-align: center; }
+      .cookie-banner-actions { justify-content: center; }
+    }
   </style>
 </head>
 <body>
@@ -219,6 +276,16 @@
       <a href="/obchodni-podminky">Obchodní podmínky</a>
     </div>
   </footer>
+
+  <div id="cookie-banner" class="cookie-banner" hidden>
+    <div class="cookie-banner-inner">
+      <p>🍪 Máte rádi sušenky? Tenhle web jich moc nemá, jen pár drobků pro Google Analytics, abych viděla, že mě někdo čte. <a href="/zasady-ochrany-osobnich-udaju">Zjistit víc</a></p>
+      <div class="cookie-banner-actions">
+        <button type="button" class="cookie-accept" onclick="cookieConsentAccept()">Dám si</button>
+        <button type="button" class="cookie-reject" onclick="cookieConsentReject()">Ne, děkuji</button>
+      </div>
+    </div>
+  </div>
 
 </body>
 </html>
