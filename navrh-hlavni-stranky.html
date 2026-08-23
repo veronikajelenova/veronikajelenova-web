@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-H3HX6JVR1Q"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-H3HX6JVR1Q');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Veronika Jelenová | Regulace nervové soustavy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --white:       #FFFFFF;
+      --cream:       #FAF6F3;
+      --fuchsia:     #D4577A;
+      --fuchsia-dk:  #B8456A;
+      --fuchsia-lt:  #FCEDF1;
+      --sage:        #6B8F7B;
+      --sage-lt:     #EDF3EF;
+      --sage-dk:     #4A6B55;
+      --anthracite:  #2A2A2A;
+      --body:        #3D3838;
+      --muted:       #6B6058;
+      --border:      #EADDD3;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--white);
+      color: var(--body);
+      line-height: 1.65;
+    }
+
+    a { color: var(--fuchsia); text-decoration: none; }
+    a:hover { color: var(--fuchsia-dk); }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    h2 {
+      font-size: clamp(28px, 3.6vw, 38px);
+      font-weight: 700;
+      color: var(--anthracite);
+      line-height: 1.25;
+    }
+
+    /* ── NAV ── */
+    nav {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    nav .logo {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--anthracite);
+      letter-spacing: .02em;
+    }
+    nav .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    nav .nav-menu {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    nav .nav-menu a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color .2s;
+    }
+    nav .nav-menu a:hover { color: var(--fuchsia); }
+
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0;
+      transition: color .2s;
+    }
+    .nav-dropdown-toggle:hover,
+    .nav-dropdown.open .nav-dropdown-toggle { color: var(--fuchsia); }
+    .nav-dropdown-toggle svg { transition: transform .2s; }
+    .nav-dropdown.open .nav-dropdown-toggle svg,
+    .nav-dropdown:hover .nav-dropdown-toggle svg { transform: rotate(180deg); }
+    .nav-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(42,42,42,0.12);
+      min-width: 210px;
+      padding: 8px;
+      margin: 0;
+      list-style: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .15s, transform .15s, visibility .15s;
+      z-index: 200;
+    }
+    .nav-dropdown.open .nav-dropdown-menu,
+    .nav-dropdown:hover .nav-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+    .nav-dropdown-menu li + li { border-top: 1px solid var(--border); }
+    .nav-dropdown-menu a {
+      display: block;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--anthracite);
+      border-radius: 6px;
+    }
+    .nav-dropdown-menu a:hover { background: var(--cream); color: var(--fuchsia); }
+    .nav-dropdown-menu .nav-dropdown-all { color: var(--fuchsia); }
+
+    nav .badge {
+      background: var(--sage-lt);
+      color: var(--sage-dk);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 14px;
+      border-radius: 50px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--cream);
+      padding: 76px 0 84px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 4.2vw, 50px);
+      font-weight: 700;
+      color: var(--anthracite);
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+    .hero-body {
+      font-size: 17px;
+      color: var(--body);
+      line-height: 1.75;
+      max-width: 520px;
+      margin-bottom: 36px;
+    }
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--fuchsia);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 500;
+      padding: 13px 32px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--fuchsia-dk); color: var(--white); transform: scale(1.05); }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--anthracite);
+      transition: color .2s;
+    }
+    .text-link:hover { color: var(--fuchsia); }
+    .text-link .arrow { transition: transform .2s; }
+    .text-link:hover .arrow { transform: translateX(3px); }
+
+    .hero-photo-wrap {
+      position: relative;
+    }
+    .hero-photo-wrap::before {
+      content: '';
+      position: absolute;
+      top: -18px;
+      right: -18px;
+      width: 68%;
+      height: 68%;
+      background: var(--fuchsia-lt);
+      border-radius: 16px;
+      z-index: 0;
+    }
+    .hero-photo-wrap img {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+    }
+
+    /* ── BAREVNÁ LIŠTA ── */
+    .strip {
+      background: var(--sage-lt);
+      padding: 22px 0;
+    }
+    .strip .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+    .strip span {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--sage-dk);
+    }
+    .strip .accent { color: var(--fuchsia); }
+    .strip .dot { color: var(--sage-dk); opacity: .45; font-weight: 400; }
+
+    /* ── STRES SE NEODEHRÁVÁ JEN V HLAVĚ ── */
+    .stress {
+      background: var(--white);
+      padding: 80px 0;
+    }
+    .stress .lead {
+      font-size: 17px;
+      color: var(--body);
+      max-width: 620px;
+      margin-top: 18px;
+      line-height: 1.75;
+    }
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      margin-top: 52px;
+    }
+    .theme-item {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+    .theme-num {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--fuchsia);
+      margin-bottom: 12px;
+    }
+    .theme-item h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--anthracite);
+      margin-bottom: 8px;
+    }
+    .theme-item p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── MOŽNOSTI SPOLUPRÁCE (HUB) ── */
+    .collab {
+      background: var(--cream);
+      padding: 80px 0;
+    }
+    .section-label {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .collab-intro {
+      font-size: 17px;
+      color: var(--body);
+      max-width: 560px;
+      margin-top: 14px;
+      margin-bottom: 44px;
+      line-height: 1.7;
+    }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .hub-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+      scroll-margin-top: 88px;
+    }
+    .hub-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--fuchsia);
+      box-shadow: 0 10px 24px rgba(42,42,42,0.08);
+    }
+    .hub-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: var(--sage-dk);
+      background: var(--sage-lt);
+      padding: 4px 10px;
+      border-radius: 50px;
+      display: inline-block;
+      margin-bottom: 16px;
+      align-self: flex-start;
+    }
+    .hub-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--anthracite);
+      margin-bottom: 10px;
+    }
+    .hub-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+      flex-grow: 1;
+      margin-bottom: 18px;
+    }
+    .hub-card .text-link { font-size: 14px; }
+
+    /* ── REFERENCE ── */
+    .reference {
+      background: var(--sage-lt);
+      padding: 84px 0;
+    }
+    .reference-main {
+      max-width: 700px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+    .reference-main blockquote p {
+      font-style: italic;
+      font-size: clamp(19px, 2.4vw, 24px);
+      line-height: 1.6;
+      color: var(--anthracite);
+      margin-bottom: 18px;
+    }
+    .reference-main cite {
+      font-style: normal;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--sage-dk);
+    }
+    .reference-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .reference-grid blockquote p {
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--body);
+      margin-bottom: 12px;
+    }
+    .reference-grid cite {
+      font-style: normal;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--sage-dk);
+    }
+
+    /* ── PRINCIPY ── */
+    .principles {
+      background: var(--white);
+      padding: 80px 0;
+    }
+    .principles-intro {
+      font-size: 17px;
+      color: var(--body);
+      max-width: 620px;
+      margin-top: 14px;
+      margin-bottom: 52px;
+      line-height: 1.7;
+    }
+    .principle-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .principle-item {
+      padding: 0 24px;
+      border-left: 1px solid var(--border);
+    }
+    .principle-item:first-child { border-left: none; padding-left: 0; }
+    .principle-item:last-child { padding-right: 0; }
+    .principle-num {
+      display: block;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--fuchsia);
+      margin-bottom: 12px;
+    }
+    .principle-item h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--anthracite);
+      margin-bottom: 8px;
+    }
+    .principle-item p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── JAK SE CHCETE CÍTIT ── */
+    .feel {
+      background: var(--fuchsia-lt);
+      padding: 80px 0;
+      text-align: center;
+    }
+    .feel .container { max-width: 680px; }
+    .feel h2 { margin-bottom: 22px; }
+    .feel p {
+      font-size: 16px;
+      color: var(--body);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .feel-caveat {
+      font-family: 'Caveat', 'Segoe Script', cursive;
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--fuchsia-dk);
+      display: inline-block;
+      transform: rotate(-1.5deg);
+      margin-top: 8px;
+    }
+
+    /* ── MŮJ PŘÍSTUP ── */
+    .approach {
+      background: var(--white);
+      padding: 80px 0;
+    }
+    .approach-sub {
+      font-size: 17px;
+      color: var(--muted);
+      margin-top: 10px;
+      margin-bottom: 48px;
+    }
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-bottom: 36px;
+    }
+    .approach-item {
+      border-top: 2px solid var(--fuchsia);
+      padding-top: 20px;
+    }
+    .approach-item h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--anthracite);
+      margin-bottom: 10px;
+    }
+    .approach-item p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .approach-note {
+      font-size: 15px;
+      color: var(--muted);
+      font-style: italic;
+      max-width: 620px;
+    }
+
+    /* ── O MNĚ ── */
+    .about {
+      background: var(--cream);
+      padding: 80px 0;
+    }
+    .about .container {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .about-photo img {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 4px solid var(--fuchsia);
+      display: block;
+    }
+    .about-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--anthracite);
+      margin-bottom: 18px;
+    }
+    .about-text p.bio-text {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--muted);
+      margin-bottom: 20px;
+      max-width: 560px;
+    }
+    .about-roles-line {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--fuchsia);
+    }
+
+    /* ── KONTAKT / FORMULÁŘ ── */
+    .contact {
+      background: var(--anthracite);
+      padding: 88px 0;
+    }
+    .contact-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--fuchsia);
+      margin-bottom: 16px;
+    }
+    .contact h2 {
+      font-size: clamp(36px, 4.6vw, 56px);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 16px;
+      line-height: 1.1;
+    }
+    .contact-desc {
+      font-size: 17px;
+      color: #b0a8a5;
+      margin-bottom: 48px;
+      max-width: 540px;
+      line-height: 1.6;
+    }
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 680px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .form-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #d0c8c4;
+      letter-spacing: .03em;
+    }
+    .form-group input,
+    .form-group textarea {
+      background: #363030;
+      border: 1px solid #4a4040;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--white);
+      outline: none;
+      transition: border-color .2s;
+      resize: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: #7a7070; }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--fuchsia); }
+    .form-group textarea { min-height: 160px; }
+    .chips-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #d0c8c4;
+      margin-bottom: 12px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .chip {
+      background: transparent;
+      border: 1px solid #4a4040;
+      color: #b0a8a5;
+      font-size: 14px;
+      font-family: inherit;
+      padding: 8px 20px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .chip:hover { border-color: var(--fuchsia); color: var(--fuchsia); }
+    .chip.active { background: var(--fuchsia); border-color: var(--fuchsia); color: var(--white); }
+    .btn-submit {
+      background: var(--fuchsia);
+      color: var(--white);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 16px 40px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+      align-self: flex-start;
+      margin-top: 8px;
+    }
+    .btn-submit:hover { background: var(--fuchsia-dk); transform: scale(1.05); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1e1a1a;
+      padding: 40px 0 32px;
+      color: #b0a8a5;
+      text-align: center;
+    }
+    footer p { font-size: 14px; }
+    footer a { color: #b0a8a5; transition: color .25s; }
+    footer a:hover { color: var(--white); }
+    .footer-meta { margin-top: 8px; font-size: 12px; opacity: .7; }
+    .footer-legal {
+      margin-top: 12px;
+      font-size: 12px;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .footer-legal a { color: rgba(250,246,243,0.45); }
+
+    /* ── PREVIEW BANNER (jen na tomto návrhu) ── */
+    .preview-banner {
+      background: var(--anthracite);
+      color: var(--white);
+      text-align: center;
+      font-size: 13px;
+      padding: 8px 16px;
+    }
+    .preview-banner strong { color: var(--fuchsia-lt); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-photo-wrap { max-width: 420px; margin: 40px auto 0; }
+      .theme-grid { grid-template-columns: 1fr 1fr; }
+      .hub-grid { grid-template-columns: 1fr 1fr; }
+      .reference-grid { grid-template-columns: 1fr; gap: 28px; }
+      .principle-grid { grid-template-columns: 1fr 1fr; row-gap: 32px; }
+      .principle-item { border-left: none; border-top: 1px solid var(--border); padding: 20px 0 0; }
+      .approach-grid { grid-template-columns: 1fr; }
+      .about .container { grid-template-columns: 1fr; }
+      .about-photo { display: flex; justify-content: center; }
+      .about-photo img { width: 180px; height: 180px; }
+    }
+    @media (max-width: 640px) {
+      .theme-grid { grid-template-columns: 1fr; }
+      .hub-grid { grid-template-columns: 1fr; }
+      .principle-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      nav .nav-menu { gap: 16px; }
+      nav .badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-banner">Toto je <strong>pracovní návrh</strong> nové hlavní stránky, na živém webu zatím není. Odkaz nikde není prolinkovaný.</div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="container">
+      <span class="logo">Veronika Jelenová</span>
+      <div class="nav-right">
+        <ul class="nav-menu">
+          <li><a href="#o-mne">O mně</a></li>
+          <li class="nav-dropdown">
+            <button type="button" class="nav-dropdown-toggle" aria-expanded="false" onclick="toggleNavDropdown(this)">
+              Spolupráce
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li><a href="/hloubkova-mapa">Hloubková mapa</a></li>
+              <li><a href="/zmena-ktera-vydrzi">Změna, která vydrží</a></li>
+              <li><a href="/regulace-v-praxi">3měsíční spolupráce</a></li>
+              <li><a href="#spoluprace" class="nav-dropdown-all">Všechny možnosti</a></li>
+            </ul>
+          </li>
+          <li><a href="#pro-firmy">Pro firmy</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+        <span class="badge">Mind and Body Science</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <h1>Nervový systém, stres a změna v každodenním životě</h1>
+          <p class="hero-body">
+            Pomáhám lidem lépe rozumět tomu, jak jejich tělo reaguje na stres, vnímat svoje signály dřív a hledat způsoby, jak se vracet k větší stabilitě a odolnosti. Propojuji poznatky z biochemie a fyziologie stresu s prací s tělem, dechem, jógou, koučováním a praktickými principy změny.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#spoluprace" class="btn-primary">Možnosti spolupráce</a>
+            <a href="#o-mne" class="text-link">Více o mně <span class="arrow">→</span></a>
+          </div>
+        </div>
+        <div class="hero-photo-wrap">
+          <img src="hero-veronika.jpg" alt="Veronika Jelenová" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAREVNÁ LIŠTA -->
+  <div class="strip">
+    <div class="container">
+      <span>BIOCHEMIE</span><span class="dot">·</span>
+      <span class="accent">NERVOVÝ SYSTÉM</span><span class="dot">·</span>
+      <span>TĚLO</span><span class="dot">·</span>
+      <span>KOUČOVÁNÍ</span><span class="dot">·</span>
+      <span class="accent">ZMĚNA</span>
+    </div>
+  </div>
+
+  <!-- STRES SE NEODEHRÁVÁ JEN V HLAVĚ -->
+  <section class="stress">
+    <div class="container">
+      <h2>Stres se neodehrává jen v hlavě.</h2>
+      <p class="lead">
+        Projevuje se v těle, v našem chování, rozhodování, schopnosti odpočívat, soustředit se, nastavovat hranice i reagovat na každodenní situace. A často nestačí jen vědět, že bychom měli zpomalit, víc odpočívat nebo něco změnit. Proto se ve své práci dívám na člověka v širších souvislostech.
+      </p>
+      <div class="theme-grid">
+        <div class="theme-item">
+          <span class="theme-num">01</span>
+          <h3>Reakce na stres</h3>
+          <p>Jak nervový systém reaguje na stres a přetížení.</p>
+        </div>
+        <div class="theme-item">
+          <span class="theme-num">02</span>
+          <h3>První signály</h3>
+          <p>Jak poznat svoje signály dřív, než je toho příliš.</p>
+        </div>
+        <div class="theme-item">
+          <span class="theme-num">03</span>
+          <h3>Regulace</h3>
+          <p>Co podporuje návrat do větší stability.</p>
+        </div>
+        <div class="theme-item">
+          <span class="theme-num">04</span>
+          <h3>Změna v praxi</h3>
+          <p>Jak nové poznání převést do každodenního života.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOŽNOSTI SPOLUPRÁCE (HUB) -->
+  <section class="collab" id="spoluprace">
+    <div class="container">
+      <p class="section-label">Možnosti spolupráce</p>
+      <div class="hub-grid">
+        <a class="hub-card" href="/individualni-spoluprace">
+          <span class="hub-label">1:1</span>
+          <h3>Individuální spolupráce</h3>
+          <p>Prostor zaměřený přímo na vás, vaše fungování a konkrétní situaci.</p>
+          <span class="text-link">Zjistit více <span class="arrow">→</span></span>
+        </a>
+        <a class="hub-card" href="/regulacni-mikroritualy-webinar">
+          <span class="hub-label">ONLINE</span>
+          <h3>Webináře a přednášky</h3>
+          <p>Srozumitelné vysvětlení fungování stresu a nervového systému propojené s praktickými nástroji.</p>
+          <span class="text-link">Zjistit více <span class="arrow">→</span></span>
+        </a>
+        <a class="hub-card" href="?sluzba=workshop#kontakt">
+          <span class="hub-label">PRAKTICKY</span>
+          <h3>Workshopy</h3>
+          <p>Praktický prostor, kde nezůstáváme jen u informací a jednotlivé principy si lze také vyzkoušet.</p>
+          <span class="text-link">Zjistit více <span class="arrow">→</span></span>
+        </a>
+        <a class="hub-card" id="pro-firmy" href="?sluzba=firmy#kontakt">
+          <span class="hub-label">PRO TÝMY</span>
+          <h3>Pro firmy a organizace</h3>
+          <p>Webináře, přednášky a praktické workshopy připravené podle potřeb konkrétního týmu.</p>
+          <span class="text-link">Zjistit více <span class="arrow">→</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFERENCE -->
+  <section class="reference">
+    <div class="container">
+      <div class="reference-main">
+        <blockquote>
+          <p>„Co mě nejvíce zaujalo, kromě teoretických informací, to bylo pro mě víceméně opakování, byly Vaše názorné ukázky, které se dají ihned aplikovat a tím de facto ihned změnit svůj stav. Prošla jsem si mnoha webináři, ale tyto ukázky mi vždy chyběly a už se těším, jak je vyzkouším na sobě a najdu si tu pravou.“</p>
+          <cite>Tereza Plíhalová, účastnice webináře</cite>
+        </blockquote>
+      </div>
+      <div class="reference-grid">
+        <blockquote>
+          <p>„Děkuji za přínosný webinář. Ač jako terapeut většinu znám, bylo to milé připomenutí praxe. A jelikož většina lidí ví, ale nekoná, tak tohle je fajn připomenutí, jak zvednout zadek a něco smysluplně pro sebe dělat. Funguje to.“</p>
+          <cite>Zuzana Krupičková, terapeutka, účastnice webináře</cite>
+        </blockquote>
+        <blockquote>
+          <p>„Webinář byl velmi zajímavý a užitečný, protože většina z nás se někdy potýká s nesoustředěností u práce na PC. Líbily se mi konkrétní tipy na uvolnění, nebo třeba důraz na vytvoření systému práce a poslouchání svého těla.“</p>
+          <cite>Dominika Chládková, účastnice webináře</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPY -->
+  <section class="principles">
+    <div class="container">
+      <h2>Porozumět. Vnímat. Vyzkoušet. Přenést do života.</h2>
+      <p class="principles-intro">To jsou čtyři principy, které se mojí prací prolínají bez ohledu na to, jestli se potkáme individuálně, na webináři nebo na workshopu.</p>
+      <div class="principle-grid">
+        <div class="principle-item">
+          <span class="principle-num">01</span>
+          <h3>Porozumět</h3>
+          <p>Co se při stresu děje v těle a nervovém systému?</p>
+        </div>
+        <div class="principle-item">
+          <span class="principle-num">02</span>
+          <h3>Vnímat</h3>
+          <p>Jak se stres, přetížení nebo větší stabilita projevují právě u mě?</p>
+        </div>
+        <div class="principle-item">
+          <span class="principle-num">03</span>
+          <h3>Vyzkoušet</h3>
+          <p>Dech, pohyb, práce s pozorností a další praktické nástroje.</p>
+        </div>
+        <div class="principle-item">
+          <span class="principle-num">04</span>
+          <h3>Přenést do života</h3>
+          <p>Co z toho dokážu skutečně použít v běžném pracovním dni, vztazích nebo náročné situaci?</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JAK SE CHCETE VE SVÉM ŽIVOTĚ CÍTIT -->
+  <section class="feel">
+    <div class="container">
+      <h2>Jak se chcete ve svém životě cítit?</h2>
+      <p>Při změně často přemýšlíme hlavně nad tím, co bychom měli dělat jinak. Méně pracovat. Více odpočívat. Nastavit hranice. Přestat pořád spěchat.</p>
+      <p>Stejně důležitá ale může být jiná otázka:</p>
+      <p class="feel-caveat">jak se chci cítit?</p>
+      <p style="margin-top: 24px;">Klidněji? Svobodněji? S větším prostorem? S větší důvěrou v sebe? Méně pod tlakem?</p>
+      <p>Tuhle otázku používám jako směr. A potom hledáme konkrétní malé kroky, zkušenosti a změny, které je možné postupně dostávat do skutečného života.</p>
+    </div>
+  </section>
+
+  <!-- MŮJ PŘÍSTUP -->
+  <section class="approach">
+    <div class="container">
+      <p class="section-label">Můj přístup</p>
+      <p class="approach-sub">Věda, tělo a změna v praxi.</p>
+      <div class="approach-grid">
+        <div class="approach-item">
+          <h3>Biochemie a fyziologie</h3>
+          <p>Vycházím ze svého vzdělání v biochemii a znalostí fungování lidského těla, stresové fyziologie a nervového systému.</p>
+        </div>
+        <div class="approach-item">
+          <h3>Práce s tělem</h3>
+          <p>Využívám principy jógy, dechu, jemného pohybu, práce s pozorností a somaticky orientovaných přístupů.</p>
+        </div>
+        <div class="approach-item">
+          <h3>Koučování a změna</h3>
+          <p>Zajímá mě nejen pochopení problému, ale také to, jak nové poznání převést do konkrétního každodenního fungování.</p>
+        </div>
+      </div>
+      <p class="approach-note">Nepracuji s jedním univerzálním postupem. Jednotlivé nástroje vybírám podle situace, člověka a kontextu.</p>
+    </div>
+  </section>
+
+  <!-- O MNĚ -->
+  <section class="about" id="o-mne">
+    <div class="container">
+      <div class="about-photo">
+        <img src="U_9469.jpg" alt="Veronika Jelenová" />
+      </div>
+      <div class="about-text">
+        <p class="section-label">O mně</p>
+        <p class="about-name">Veronika Jelenová</p>
+        <p class="bio-text">
+          Moje profesní cesta začala ve vědě, biotechnologiích a farmaceutickém prostředí. Postupně mě ale stále víc začalo zajímat, co se děje mnohem dřív, jak každodenní stres ovlivňuje naše tělo, prožívání a fungování a proč někdy nestačí vědět, co bychom „měli" dělat.
+        </p>
+        <p class="bio-text">
+          Dnes propojuji svoje vědecké zázemí s prací s tělem, koučováním a praktickými nástroji regulace. Složité principy se snažím převádět do podoby, která je srozumitelná, praktická a použitelná v běžném životě.
+        </p>
+        <p class="about-roles-line">Inženýrka biochemie · Lektorka jógy · Kouč, EMCC bespoke practitioner · QP ve farmaceutickém průmyslu</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section class="contact" id="kontakt">
+    <div class="container">
+      <p class="contact-label">Kontakt</p>
+      <h2>Pojďme se spojit</h2>
+      <p class="contact-desc">Máte zájem o konzultaci, přednášku nebo workshop, nebo se jen na něco zeptat? Klidně mi napište, odpovídám většinou do 24 hodin.</p>
+      <form class="contact-form" action="https://formspree.io/f/xrevwljz" method="POST">
+        <input type="hidden" name="zajem" id="zajem-hidden" value="" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Jméno *</label>
+            <input type="text" id="name" name="jmeno" placeholder="Jana Nováková" required />
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail *</label>
+            <input type="email" id="email" name="email" placeholder="jana@firma.cz" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="message">Zpráva *</label>
+          <textarea id="message" name="zprava" placeholder="Popište, co potřebujete." required></textarea>
+        </div>
+        <div>
+          <p class="chips-label">Mám zájem o</p>
+          <div class="chips">
+            <button type="button" class="chip" onclick="toggleChip(this)">Hloubkovou mapu</button>
+            <button type="button" class="chip" onclick="toggleChip(this)">Změnu, která vydrží</button>
+            <button type="button" class="chip" onclick="toggleChip(this)">Regulaci v praxi 1:1</button>
+            <button type="button" class="chip" onclick="toggleChip(this)">Úvodní hovor zdarma</button>
+            <button type="button" class="chip" onclick="toggleChip(this)">Přednášku</button>
+            <button type="button" class="chip" onclick="toggleChip(this)">Workshop</button>
+            <button type="button" class="chip" onclick="toggleChip(this)">Firemní workshop</button>
+            <button type="button" class="chip" onclick="toggleChip(this)">Jiné</button>
+          </div>
+        </div>
+        <button type="submit" class="btn-submit">Odeslat zprávu</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>© 2026 Veronika Jelenová &nbsp;|&nbsp; Regulace nervové soustavy</p>
+      <p class="footer-meta"><a href="mailto:veronika@veronikajelenova.com">veronika@veronikajelenova.com</a> &nbsp;|&nbsp; <a href="tel:+420728760448">+420 728 760 448</a> &nbsp;|&nbsp; IČ: 02582180</p>
+      <p class="footer-legal">
+        <a href="/individualni-spoluprace">Individuální spolupráce</a>
+        <a href="/zasady-ochrany-osobnich-udaju">Ochrana osobních údajů</a>
+        <a href="/obchodni-podminky">Obchodní podmínky</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function closeAllNavDropdowns() {
+      document.querySelectorAll('.nav-dropdown.open').forEach(function (d) {
+        d.classList.remove('open');
+        const t = d.querySelector('.nav-dropdown-toggle');
+        if (t) t.setAttribute('aria-expanded', 'false');
+      });
+    }
+    function toggleNavDropdown(btn) {
+      const dropdown = btn.closest('.nav-dropdown');
+      const willOpen = !dropdown.classList.contains('open');
+      closeAllNavDropdowns();
+      if (willOpen) {
+        dropdown.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.nav-dropdown')) closeAllNavDropdowns();
+    });
+
+    function toggleChip(el) {
+      el.classList.toggle('active');
+      const active = [...document.querySelectorAll('.chip.active')].map(c => c.textContent).join(', ');
+      document.getElementById('zajem-hidden').value = active;
+    }
+
+    (function prefillFromOfferPage() {
+      const offers = {
+        'hloubkova-mapa': { chip: 'Hloubkovou mapu', text: 'Hloubková mapa tvého nervového systému 1:1 (2 000 Kč)' },
+        'zmena-ktera-vydrzi': { chip: 'Změnu, která vydrží', text: 'Změna, která vydrží (6 týdnů, 9 500 Kč)' },
+        'regulace-v-praxi': { chip: 'Regulaci v praxi 1:1', text: 'Regulace v praxi 1:1 (3 měsíce, 20 000 Kč)' },
+        'workshop': { chip: 'Workshop', text: 'Workshop' },
+        'firmy': { chip: 'Firemní workshop', text: 'Spolupráce pro firmy a organizace' }
+      };
+      const sluzba = new URLSearchParams(window.location.search).get('sluzba');
+      const offer = offers[sluzba];
+      if (!offer) return;
+      const textarea = document.getElementById('message');
+      if (textarea) textarea.value = 'Mám zájem o: ' + offer.text + '\n\n';
+      const chip = [...document.querySelectorAll('.chip')].find(c => c.textContent.trim() === offer.chip);
+      if (chip) toggleChip(chip);
+    })();
+  </script>
+
+</body>
+</html>
