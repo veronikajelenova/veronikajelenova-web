@@ -47,7 +47,38 @@
     .nav-back { margin-left: 24px; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
     .nav-back:hover { color: var(--fuchsia); text-decoration: none; }
 
-    main { max-width: 760px; margin: 0 auto; padding: 64px 28px 96px; }
+    .narrow { max-width: 760px; margin: 0 auto; padding: 0 28px; }
+    .narrow:first-of-type { padding-top: 64px; }
+    .narrow:last-of-type { padding-bottom: 96px; }
+
+    /* ── EDITORIAL SPLIT (foto přechodu) ── */
+    .split-section { background: var(--white); padding: 64px 0; }
+    .split-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: grid;
+      gap: 4px 56px;
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas: "photo head" "photo p1" "photo rest";
+      align-items: center;
+    }
+    .split-head { grid-area: head; margin-top: 0 !important; }
+    .split-p1 { grid-area: p1; }
+    .split-photo { grid-area: photo; }
+    .split-rest { grid-area: rest; }
+    .split-photo img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 820px) {
+      .split-inner { grid-template-columns: 1fr; grid-template-areas: "head" "p1" "photo" "rest"; }
+      .split-photo { margin: 8px 0; }
+    }
 
     .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--fuchsia); margin-bottom: 20px; }
     h1 { font-size: clamp(28px, 4.2vw, 40px); font-weight: 700; color: var(--anthracite); margin-bottom: 20px; line-height: 1.25; }
@@ -131,6 +162,7 @@
   </nav>
 
   <main>
+  <div class="narrow">
     <p class="eyebrow">Individuální spolupráce · Krok 2</p>
     <h1>Změna, která vydrží</h1>
     <p class="lead">6 týdnů, během kterých jednu důležitou změnu opravdu dostaneš do svého života.</p>
@@ -143,14 +175,25 @@
     </blockquote>
     <p>V téhle spolupráci nebudeme stavět změnu na disciplíně a vůli. Budeme ji postupně upravovat tak, aby respektovala tvoji kapacitu, tvůj reálný den, tvůj nervový systém, tvoje automatické reakce a život, který skutečně žiješ.</p>
     <p>Protože udržitelná změna neznamená „už nikdy nevypadnu". Znamená „když vypadnu, vím, jak se vrátit".</p>
+  </div>
 
-    <h2>Nestačí vědět, co chceš dělat jinak</h2>
-    <p>Potřebujeme zjistit, jak se chceš ve svém životě cítit. Za spoustou našich cílů je ve skutečnosti pocit.</p>
-    <p>Řekneš: „Chci méně pracovat." Ale možná ve skutečnosti chceš cítit: mám čas, nemusím pořád spěchat, můžu vypnout, nemusím si svoji hodnotu dokazovat výkonem.</p>
-    <p>Řekneš: „Chci mít lepší hranice." Ale pod tím může být: chci se cítit bezpečně i ve chvíli, kdy řeknu ne.</p>
-    <p>Řekneš: „Chci se o sebe víc starat." A možná toužíš po pocitu: jsem pro sebe důležitá.</p>
-    <p>Proto se nebudeme ptát jen „co chceš změnit". Budeme se ptát také, jak se chceš ve svém životě cítit. A potom začneme hledat malé konkrétní situace, ve kterých tento pocit můžeš začít poznávat už dnes.</p>
+  <section class="split-section">
+    <div class="split-inner">
+      <div class="split-photo">
+        <img src="foto-zmena-ktera-vydrzi.jpg" alt="Veronika Jelenová v pohybu v krajině, rozevřené paže" />
+      </div>
+      <h2 class="split-head">Nestačí vědět, co chceš dělat jinak</h2>
+      <p class="split-p1">Potřebujeme zjistit, jak se chceš ve svém životě cítit. Za spoustou našich cílů je ve skutečnosti pocit.</p>
+      <div class="split-rest">
+        <p>Řekneš: „Chci méně pracovat." Ale možná ve skutečnosti chceš cítit: mám čas, nemusím pořád spěchat, můžu vypnout, nemusím si svoji hodnotu dokazovat výkonem.</p>
+        <p>Řekneš: „Chci mít lepší hranice." Ale pod tím může být: chci se cítit bezpečně i ve chvíli, kdy řeknu ne.</p>
+        <p>Řekneš: „Chci se o sebe víc starat." A možná toužíš po pocitu: jsem pro sebe důležitá.</p>
+        <p>Proto se nebudeme ptát jen „co chceš změnit". Budeme se ptát také, jak se chceš ve svém životě cítit. A potom začneme hledat malé konkrétní situace, ve kterých tento pocit můžeš začít poznávat už dnes.</p>
+      </div>
+    </div>
+  </section>
 
+  <div class="narrow">
     <h2>Moje práce se změnou má 4 kroky</h2>
     <ol class="steps">
       <li><strong>Mapa.</strong> Nejdřív potřebujeme pochopit, co se děje dnes. Jaký je současný vzorec? Kdy se spouští? Co ho udržuje? Co ti změnu obvykle překazí?</li>
@@ -205,6 +248,7 @@
     <div class="disclaimer">
       Tato služba má edukativní a rozvojový charakter a nenahrazuje psychoterapii, diagnostiku ani zdravotní péči. Podrobnosti najdete v <a href="/obchodni-podminky">obchodních podmínkách</a>.
     </div>
+  </div>
   </main>
 
   <footer>

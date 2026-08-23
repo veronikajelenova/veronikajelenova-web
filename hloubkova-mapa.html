@@ -47,11 +47,36 @@
     .nav-back { margin-left: 24px; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
     .nav-back:hover { color: var(--fuchsia); text-decoration: none; }
 
-    main { max-width: 760px; margin: 0 auto; padding: 64px 28px 96px; }
+    main { max-width: 760px; margin: 0 auto; padding: 56px 28px 96px; }
+
+    /* ── HERO ── */
+    .page-hero { background: var(--cream); padding: 64px 0; }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .hero-photo img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
 
     .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--fuchsia); margin-bottom: 20px; }
     h1 { font-size: clamp(28px, 4.2vw, 40px); font-weight: 700; color: var(--anthracite); margin-bottom: 20px; line-height: 1.25; }
-    .lead { font-size: 19px; line-height: 1.75; color: var(--anthracite); margin-bottom: 20px; }
+    .lead { font-size: 19px; line-height: 1.75; color: var(--anthracite); margin-bottom: 0; }
+
+    @media (max-width: 820px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-photo { max-width: 380px; margin: 0 auto; }
+    }
     p { margin-bottom: 16px; color: var(--body-text); }
     h2 { font-size: 22px; font-weight: 700; color: var(--anthracite); margin-top: 48px; margin-bottom: 16px; }
     strong { font-weight: 500; color: var(--anthracite); }
@@ -114,11 +139,20 @@
     </a>
   </nav>
 
-  <main>
-    <p class="eyebrow">Individuální spolupráce · Krok 1</p>
-    <h1>Hloubková mapa tvého nervového systému 1:1</h1>
-    <p class="lead">Zjisti do hloubky, jak tvoje tělo reaguje na stres, a co potřebuje právě tvůj systém.</p>
+  <section class="page-hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">Individuální spolupráce · Krok 1</p>
+        <h1>Hloubková mapa tvého nervového systému 1:1</h1>
+        <p class="lead">Zjisti do hloubky, jak tvoje tělo reaguje na stres, a co potřebuje právě tvůj systém.</p>
+      </div>
+      <div class="hero-photo">
+        <img src="foto-hloubkova-mapa.jpg" alt="Veronika Jelenová sedí v trávě se skloněnou hlavou" />
+      </div>
+    </div>
+  </section>
 
+  <main>
     <p>Možná už znáš dechová cvičení, meditace nebo různé techniky na zklidnění. Jenže ne každému funguje totéž. A někdy není problém v tom, že bys neuměla „správně relaxovat". Potřebuješ nejdřív lépe rozumět tomu, co se děje právě u tebe.</p>
     <p>Kdy se začínáš dostávat za svoji kapacitu. Co tě nejčastěji vychyluje. Jak tvoje tělo reaguje. A co mu naopak pomáhá vrátit se do větší stability.</p>
     <p>Právě k tomu slouží Hloubková mapa tvého nervového systému 1:1.</p>
