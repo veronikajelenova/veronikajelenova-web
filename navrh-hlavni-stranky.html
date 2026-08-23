@@ -328,7 +328,7 @@
     }
     .hub-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(200px, 245px));
       gap: 20px;
     }
     .hub-card {
@@ -422,13 +422,19 @@
       background: var(--white);
       padding: 80px 0;
     }
-    .principles-intro {
+    .claim-headline {
+      font-size: clamp(28px, 3.8vw, 42px);
+      font-weight: 700;
+      color: var(--anthracite);
+      line-height: 1.3;
+      margin-top: 12px;
+    }
+    .claim-sub {
       font-size: 17px;
-      color: var(--body);
-      max-width: 620px;
-      margin-top: 14px;
+      font-weight: 500;
+      color: var(--sage-dk);
+      margin-top: 20px;
       margin-bottom: 52px;
-      line-height: 1.7;
     }
     .principle-grid {
       display: grid;
@@ -846,6 +852,12 @@
           <p>Webináře, přednášky a praktické workshopy připravené podle potřeb konkrétního týmu.</p>
           <span class="text-link">Zjistit více <span class="arrow">→</span></span>
         </a>
+        <a class="hub-card" href="https://joga.veronikajelenova.com" target="_blank" rel="noopener">
+          <span class="hub-label">PRAHA</span>
+          <h3>Jóga v Kobylisích</h3>
+          <p>Skupinové lekce jógy propojené s prací s nervovou soustavou.</p>
+          <span class="text-link">Zjistit více <span class="arrow">→</span></span>
+        </a>
       </div>
     </div>
   </section>
@@ -875,8 +887,9 @@
   <!-- PRINCIPY -->
   <section class="principles">
     <div class="container">
-      <h2>Porozumět. Vnímat. Vyzkoušet. Přenést do života.</h2>
-      <p class="principles-intro">To jsou čtyři principy, které se mojí prací prolínají bez ohledu na to, jestli se potkáme individuálně, na webináři nebo na workshopu.</p>
+      <p class="section-label">Jak pracuji</p>
+      <h2 class="claim-headline">Pochopte svůj nervový systém.<br />Změňte způsob, jakým fungujete.</h2>
+      <p class="claim-sub">Porozumět. Vnímat. Vyzkoušet. Přenést do života.</p>
       <div class="principle-grid">
         <div class="principle-item">
           <span class="principle-num">01</span>
