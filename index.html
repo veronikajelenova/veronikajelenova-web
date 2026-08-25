@@ -18,10 +18,24 @@
       gtag('js', new Date());
       gtag('config', 'G-H3HX6JVR1Q');
     }
+    function loadFbPixel() {
+      if (window.fbq) return;
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '951015221363162');
+      fbq('track', 'PageView');
+    }
     function cookieConsentAccept() {
       localStorage.setItem('cookieConsent', 'accepted');
       gtag('consent', 'update', { 'analytics_storage': 'granted' });
       loadGtagScript();
+      loadFbPixel();
       var b = document.getElementById('cookie-banner');
       if (b) b.hidden = true;
     }
@@ -36,6 +50,7 @@
       if (consent === 'accepted') {
         gtag('consent', 'update', { 'analytics_storage': 'granted' });
         loadGtagScript();
+        loadFbPixel();
       } else if (!consent && banner) {
         banner.hidden = false;
       }
@@ -1137,7 +1152,7 @@
 
   <div id="cookie-banner" class="cookie-banner" hidden>
     <div class="cookie-banner-inner">
-      <p>🍪 Máte rádi sušenky? Tenhle web jich moc nemá, jen pár drobků pro Google Analytics, abych viděla, že mě někdo čte. <a href="/zasady-ochrany-osobnich-udaju">Zjistit víc</a></p>
+      <p>🍪 Máte rádi sušenky? Tenhle web jich moc nemá, jen pár drobků pro Google Analytics a Meta (Facebook), abych viděla, že mě někdo čte, a mohla lépe cílit reklamu. <a href="/zasady-ochrany-osobnich-udaju">Zjistit víc</a></p>
       <div class="cookie-banner-actions">
         <button type="button" class="cookie-accept" onclick="cookieConsentAccept()">Dám si</button>
         <button type="button" class="cookie-reject" onclick="cookieConsentReject()">Ne, děkuji</button>
