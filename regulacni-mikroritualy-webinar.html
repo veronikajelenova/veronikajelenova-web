@@ -657,7 +657,7 @@
       Veronika Jelenová
       <span class="sub">Mind and Body Science</span>
     </a>
-    <a class="btn btn-ghost btn-sm topbar-cta" href="[CHECKOUT_URL]" data-cta="short">Přihlásit se</a>
+    <a class="btn btn-ghost btn-sm topbar-cta" href="#cena" data-cta="short">Přihlásit se</a>
   </div>
 </header>
 
@@ -680,7 +680,7 @@
         </div>
 
         <div class="hero-cta-row">
-          <a class="btn btn-primary" href="[CHECKOUT_URL]" data-cta="long">Chci své regulační mikrorituály</a>
+          <a class="btn btn-primary" href="#cena" data-cta="long">Chci své regulační mikrorituály</a>
           <p class="btn-note">Pracuj se svojí biologií, ne proti ní.</p>
         </div>
       </div>
@@ -823,7 +823,7 @@
       </div>
 
       <div class="inline-cta reveal">
-        <a class="btn btn-primary" href="[CHECKOUT_URL]" data-cta="mid">Chci své regulační mikrorituály</a>
+        <a class="btn btn-primary" href="#cena" data-cta="mid">Chci své regulační mikrorituály</a>
       </div>
     </div>
   </section>
@@ -887,7 +887,7 @@
       </div>
 
       <div class="inline-cta reveal" style="grid-column: 1 / -1;">
-        <a class="btn btn-primary" href="[CHECKOUT_URL]" data-cta="mid">Chci své regulační mikrorituály</a>
+        <a class="btn btn-primary" href="#cena" data-cta="mid">Chci své regulační mikrorituály</a>
         <p class="btn-note">Bonus je součástí přihlášky, nic navíc řešit nemusíš.</p>
       </div>
     </div>
@@ -988,7 +988,7 @@
       </div>
 
       <div class="inline-cta reveal">
-        <a class="btn btn-primary" href="[CHECKOUT_URL]" data-cta="mid">Chci své regulační mikrorituály</a>
+        <a class="btn btn-primary" href="#cena" data-cta="mid">Chci své regulační mikrorituály</a>
       </div>
     </div>
   </section>
@@ -1062,9 +1062,22 @@
           <li><span class="pc-check" aria-hidden="true">✓</span> bonus Přehled mikrorituálů pro každý den</li>
         </ul>
 
-        <a class="btn btn-primary btn-block" href="[CHECKOUT_URL]" data-cta="price">
-          <span class="price-value" data-early="Chci se přihlásit za 390 Kč" data-standard="Chci se přihlásit za 490 Kč">Chci se přihlásit za 390 Kč</span>
-        </a>
+        <!-- www.SimpleShop.cz form#154456 start -->
+        <div data-SimpleShopForm="AaQpy"><div>Prodejní formulář je vytvořen v systému <a href="https://www.simpleshop.cz/?utm_source=simpleshop&utm_medium=form&utm_campaign=103649" target="_blank">SimpleShop.cz</a>.</div></div>
+        <script>
+         (function(i, s, o, g, r, a, m){
+          i[r] = i[r] || function(){
+           (i[r].q = i[r].q || []).push(arguments)
+          }, i[r].l = 1 * new Date();
+          a = s.createElement(o),
+          m = s.getElementsByTagName(o)[0];
+          a.async = 1;
+          a.src = g;
+          m.parentNode.insertBefore(a, m)
+         })(window, document, "script", "https://form.simpleshop.cz/prj/js/SimpleShopService.js", "sss");
+         sss("createForm", "AaQpy");
+        </script>
+        <!-- www.SimpleShop.cz form#154456 end -->
         <p class="btn-note">Nemůžeš být živě? Nevadí. Hlavní část webináře dostaneš i ze záznamu.</p>
       </div>
     </div>
@@ -1117,7 +1130,7 @@
         <span class="price-value" data-early="390 Kč do 31. 8. / potom 490 Kč" data-standard="490 Kč">390 Kč do 31. 8. / potom 490 Kč</span>
       </p>
 
-      <a class="btn btn-primary reveal" href="[CHECKOUT_URL]" data-cta="long">Chci své regulační mikrorituály</a>
+      <a class="btn btn-primary reveal" href="#cena" data-cta="long">Chci své regulační mikrorituály</a>
       <p class="btn-note reveal">60 min webinář · 30 min živé Q&amp;A · záznam hlavní části</p>
 
       <p class="final-note reveal"><span class="hand-note">Malé. Proveditelné. Tvoje.</span></p>
@@ -1135,26 +1148,18 @@
     <span class="price-value" data-early="Webinář 3. 9. · 390 Kč" data-standard="Webinář 3. 9. · 490 Kč">Webinář 3. 9. · 390 Kč</span>
     <small>záznam v ceně</small>
   </div>
-  <a class="btn btn-primary btn-sm" href="[CHECKOUT_URL]" data-cta="short">Chci se přihlásit</a>
+  <a class="btn btn-primary btn-sm" href="#cena" data-cta="short">Chci se přihlásit</a>
 </div>
 
 <script>
 (function () {
   "use strict";
 
-  // ---------- CONFIG: jediné místo pro checkout URL ----------
+  // ---------- CONFIG ----------
   var CONFIG = {
-    CHECKOUT_URL: "https://form.simpleshop.cz/AaQpy/buy/",
     EARLY_BIRD_DEADLINE: "2026-08-31 23:59:59", // Europe/Prague, lokální čas
     TIMEZONE: "Europe/Prague"
   };
-
-  // nahradit všechny checkout odkazy na jednom místě
-  if (CONFIG.CHECKOUT_URL && CONFIG.CHECKOUT_URL.indexOf("[CHECKOUT_URL]") === -1) {
-    document.querySelectorAll('a[href="[CHECKOUT_URL]"]').forEach(function (a) {
-      a.setAttribute("href", CONFIG.CHECKOUT_URL);
-    });
-  }
 
   // nahlásit Facebooku zájem o přihlášení při kliknutí na CTA (jen pokud je pixel povolený souhlasem)
   document.querySelectorAll("a[data-cta]").forEach(function (a) {
