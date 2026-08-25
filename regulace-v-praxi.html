@@ -72,11 +72,27 @@
     a { color: var(--fuchsia); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    nav { position: sticky; top: 0; height: var(--nav-h); background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); z-index: 100; display: flex; align-items: center; padding: 0 28px; }
+    nav { position: sticky; top: 0; height: var(--nav-h); background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; }
     .nav-logo { font-size: 15px; font-weight: 500; color: var(--anthracite); text-decoration: none; }
     .nav-logo:hover { text-decoration: none; color: var(--fuchsia); }
-    .nav-back { margin-left: 24px; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
-    .nav-back:hover { color: var(--fuchsia); text-decoration: none; }
+
+    .nav-menu { display: flex; align-items: center; gap: 26px; list-style: none; }
+    .nav-menu li { display: flex; align-items: center; }
+    .nav-menu a { font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; transition: color .2s; }
+    .nav-menu a:hover { color: var(--fuchsia); text-decoration: none; }
+
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-toggle { background: none; border: none; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 500; color: var(--muted); display: flex; align-items: center; gap: 4px; padding: 0; transition: color .2s; }
+    .nav-dropdown-toggle:hover, .nav-dropdown.open .nav-dropdown-toggle { color: var(--fuchsia); }
+    .nav-dropdown-toggle svg { transition: transform .2s; }
+    .nav-dropdown.open .nav-dropdown-toggle svg, .nav-dropdown:hover .nav-dropdown-toggle svg { transform: rotate(180deg); }
+    .nav-dropdown-menu { position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%) translateY(-6px); background: var(--white); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 24px rgba(42,42,42,0.12); min-width: 210px; padding: 8px; margin: 0; list-style: none; opacity: 0; visibility: hidden; transition: opacity .15s, transform .15s, visibility .15s; z-index: 200; }
+    .nav-dropdown.open .nav-dropdown-menu, .nav-dropdown:hover .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+    .nav-dropdown-menu li + li { border-top: 1px solid var(--border); }
+    .nav-dropdown-menu a { display: block; padding: 10px 14px; font-size: 14px; font-weight: 500; color: var(--anthracite); border-radius: 6px; }
+    .nav-dropdown-menu a:hover { background: var(--cream); color: var(--fuchsia); }
+    .nav-dropdown-menu .nav-dropdown-all { color: var(--fuchsia); }
+    @media (max-width: 640px) { .nav-menu { gap: 14px; } }
 
     main { max-width: 760px; margin: 0 auto; padding: 56px 28px 96px; }
 
@@ -211,10 +227,23 @@
 
   <nav>
     <a href="/" class="nav-logo">Veronika Jelenová</a>
-    <a href="/individualni-spoluprace" class="nav-back">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-      Zpět na Individuální spolupráci
-    </a>
+    <ul class="nav-menu">
+      <li><a href="/#o-mne">O mně</a></li>
+      <li class="nav-dropdown">
+        <button type="button" class="nav-dropdown-toggle" aria-expanded="false" onclick="toggleNavDropdown(this)">
+          Spolupráce
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="/hloubkova-mapa">Hloubková mapa</a></li>
+          <li><a href="/zmena-ktera-vydrzi">Změna, která vydrží</a></li>
+          <li><a href="/regulace-v-praxi">3měsíční spolupráce</a></li>
+          <li><a href="/#spoluprace" class="nav-dropdown-all">Všechny možnosti</a></li>
+        </ul>
+      </li>
+      <li><a href="/#pro-firmy">Pro firmy</a></li>
+      <li><a href="/#kontakt">Kontakt</a></li>
+    </ul>
   </nav>
 
   <section class="hero-wide">
@@ -311,6 +340,28 @@
       </div>
     </div>
   </div>
+
+  <script>
+    function closeAllNavDropdowns() {
+      document.querySelectorAll('.nav-dropdown.open').forEach(function (d) {
+        d.classList.remove('open');
+        const t = d.querySelector('.nav-dropdown-toggle');
+        if (t) t.setAttribute('aria-expanded', 'false');
+      });
+    }
+    function toggleNavDropdown(btn) {
+      const dropdown = btn.closest('.nav-dropdown');
+      const willOpen = !dropdown.classList.contains('open');
+      closeAllNavDropdowns();
+      if (willOpen) {
+        dropdown.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.nav-dropdown')) closeAllNavDropdowns();
+    });
+  </script>
 
 </body>
 </html>
