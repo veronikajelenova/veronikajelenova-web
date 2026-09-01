@@ -136,22 +136,6 @@
     border-radius: 4px;
   }
 
-  /* ---------- top bar ---------- */
-  .topbar {
-    padding: 20px 0;
-    border-bottom: 1px solid var(--border);
-    background: var(--white);
-  }
-  .topbar .container { display: flex; align-items: center; justify-content: space-between; }
-  .brandmark { font-weight: 700; font-size: 16px; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
-  .brandmark .sub { display: block; font-weight: 400; font-size: 12px; color: var(--muted); letter-spacing: 0.02em; }
-  .topbar-cta {
-    display: none;
-  }
-  @media (min-width: 640px) {
-    .topbar-cta { display: inline-flex; }
-  }
-
   /* ---------- buttons ---------- */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -650,16 +634,6 @@
 <body>
 
 <a class="skip-link" href="#main">Přeskočit na obsah</a>
-
-<header class="topbar">
-  <div class="container">
-    <a class="brandmark" href="https://veronikajelenova.com">
-      Veronika Jelenová
-      <span class="sub">Mind and Body Science</span>
-    </a>
-    <a class="btn btn-ghost btn-sm topbar-cta" href="#cena" data-cta="short">Přihlásit se</a>
-  </div>
-</header>
 
 <main id="main">
 

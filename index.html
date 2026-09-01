@@ -582,14 +582,15 @@
       line-height: 1.8;
       margin-bottom: 16px;
     }
-    .feel-caveat {
+    .feel p.feel-caveat {
       font-family: 'Caveat', 'Segoe Script', cursive;
-      font-size: 30px;
-      font-weight: 600;
+      font-size: clamp(46px, 9vw, 82px);
+      font-weight: 700;
+      line-height: 1.1;
       color: var(--fuchsia-dk);
-      display: inline-block;
-      transform: rotate(-1.5deg);
-      margin-top: 8px;
+      display: block;
+      transform: rotate(-2deg);
+      margin: 24px 0 28px;
     }
 
     /* ── MŮJ PŘÍSTUP ── */
@@ -837,12 +838,25 @@
       .about-photo { display: flex; justify-content: center; }
       .about-photo img { width: 180px; height: 180px; }
     }
+    @media (max-width: 760px) {
+      nav { padding: 12px 0; }
+      nav .container { flex-direction: column; gap: 10px; }
+      nav .logo-block { align-items: center; text-align: center; }
+      nav .nav-right { width: 100%; }
+      nav .nav-menu {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+      }
+      nav .nav-menu a,
+      .nav-dropdown-toggle { font-size: 13.5px; }
+      .nav-dropdown-menu { left: 50%; }
+    }
     @media (max-width: 640px) {
       .theme-grid { grid-template-columns: 1fr; }
       .hub-grid { grid-template-columns: 1fr; }
       .principle-grid { grid-template-columns: 1fr; }
       .form-row { grid-template-columns: 1fr; }
-      nav .nav-menu { gap: 16px; }
     }
   </style>
 </head>
