@@ -213,6 +213,26 @@
     </div>
   </div>
 
+  <!-- Každému přihlášenému nastaví v Ecomailu vlastní pole "Adventní výzva 2026" = prihlasena (podle něj se kontakt zařadí do segmentu) -->
+  <script>
+    (function () {
+      var host = document.getElementById('f-2-2bb287d15897fe2f9d89c882af9a3a8b');
+      if (!host) return;
+      function addHiddenField() {
+        var step = host.querySelector('.ec-v-form-step-visible');
+        if (!step || step.classList.contains('ec-v-form-step-send')) return;
+        if (step.querySelector('input[name="ecmw[custom_fields][advent2026]"]')) return;
+        var input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'ecmw[custom_fields][advent2026]';
+        input.value = 'prihlasena';
+        step.appendChild(input);
+      }
+      new MutationObserver(addHiddenField).observe(host, { childList: true, subtree: true });
+      addHiddenField();
+    })();
+  </script>
+
   <!-- Ecomail widget -->
   <script>
     (function (w,d,s,o,f,js,fjs) {
