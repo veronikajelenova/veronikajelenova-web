@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <!-- Google tag (gtag.js) - načte se až po souhlasu s cookies -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('consent', 'default', { 'analytics_storage': 'denied' });
+
+    function loadGtagScript() {
+      if (document.getElementById('ga4-script')) return;
+      var s = document.createElement('script');
+      s.id = 'ga4-script';
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-H3HX6JVR1Q';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', 'G-H3HX6JVR1Q');
+    }
+    function cookieConsentAccept() {
+      localStorage.setItem('cookieConsent', 'accepted');
+      gtag('consent', 'update', { 'analytics_storage': 'granted' });
+      loadGtagScript();
+      var b = document.getElementById('cookie-banner');
+      if (b) b.hidden = true;
+    }
+    function cookieConsentReject() {
+      localStorage.setItem('cookieConsent', 'rejected');
+      var b = document.getElementById('cookie-banner');
+      if (b) b.hidden = true;
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      var consent = localStorage.getItem('cookieConsent');
+      var banner = document.getElementById('cookie-banner');
+      if (consent === 'accepted') {
+        gtag('consent', 'update', { 'analytics_storage': 'granted' });
+        loadGtagScript();
+      } else if (!consent && banner) {
+        banner.hidden = false;
+      }
+    });
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Adventní výzva pro regulaci nervového systému. Krátká cvičení a praktické tipy, aby sis prosinec užila a ne ho jenom přežila." />
+  <title>Dožij se Vánoc s úsměvem | Adventní výzva | Veronika Jelenová</title>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dožij se Vánoc s úsměvem | Adventní výzva" />
+  <meta property="og:description" content="Krátká cvičení a praktické tipy, aby sis prosinec užila a ne ho jenom přežila." />
+  <meta property="og:url" content="https://www.veronikajelenova.com/advent" />
+  <meta property="og:image" content="https://www.veronikajelenova.com/hero-veronika.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" /></noscript>
+
+  <style>
+    :root {
+      --white:        #FFFFFF;
+      --cream:        #FAF6F3;
+      --fuchsia:      #D4577A;
+      --fuchsia-dark: #B8456A;
+      --anthracite:   #2A2A2A;
+      --body-text:    #3D3838;
+      --muted:        #6B6058;
+      --border:       #EADDD3;
+      --font: 'Inter', Calibri, system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); font-size: 17px; line-height: 1.7; color: var(--body-text); background: var(--cream); }
+    a { color: var(--fuchsia); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, var(--fuchsia) 0%, var(--fuchsia-dark) 100%);
+      color: #fff; text-align: center;
+      padding: 28px 24px 120px;
+    }
+    .hero-brand { font-size: 15px; font-weight: 500; letter-spacing: 0.02em; color: rgba(255,255,255,0.92); }
+    .hero-brand:hover { color: #fff; text-decoration: none; }
+    .hero-inner { max-width: 760px; margin: 72px auto 0; }
+    .hero-kicker { font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.85); margin-bottom: 20px; }
+    .hero h1 {
+      font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400;
+      font-size: clamp(38px, 7vw, 64px); line-height: 1.15; color: #fff; margin-bottom: 24px;
+    }
+    .hero-sub { font-size: clamp(17px, 2.4vw, 20px); color: rgba(255,255,255,0.95); max-width: 560px; margin: 0 auto; }
+
+    /* ── FORMULÁŘ ── */
+    .form-wrap { padding: 0 20px 72px; }
+    .form-card {
+      max-width: 540px; margin: -64px auto 0; background: #fff;
+      border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(42,42,42,0.10);
+      padding: 12px 0; position: relative;
+    }
+    .form-card .ec-v-form-holder { width: 100% !important; max-width: 100%; border-radius: 12px !important; }
+    .form-card .ec-v-form-holder input[type="email"],
+    .form-card .ec-v-form-holder input[type="text"] { border-radius: 8px; }
+    .form-card .ec-v-form-submit button {
+      background-color: var(--fuchsia) !important; border-radius: 50px !important;
+      padding: 14px 24px !important; font-family: var(--font) !important; font-weight: 500; cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    .form-card .ec-v-form-submit button:hover { background-color: var(--fuchsia-dark) !important; transform: scale(1.03); }
+
+    /* Schová původní nadpis a podnadpis uvnitř Ecomail formuláře (opakovaly se s hlavičkou) */
+    .form-card .ec-v-form-column > .ec-v-form-text:nth-child(3),
+    .form-card .ec-v-form-column > .ec-v-form-text:nth-child(4) { display: none !important; }
+    .form-card form, .form-card .ec-v-form-step { height: auto !important; min-height: 0 !important; }
+
+    .form-intro { text-align: center; padding: 32px 36px 4px; }
+    .form-intro h2 {
+      font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400;
+      font-size: clamp(24px, 4vw, 30px); line-height: 1.25; color: var(--fuchsia); margin-bottom: 10px;
+    }
+    .form-intro p { font-size: 15px; color: var(--body-text); margin: 0; }
+
+    .after-note { max-width: 540px; margin: 28px auto 0; text-align: center; font-size: 14px; color: var(--muted); }
+
+    footer { background: var(--anthracite); color: rgba(250,246,243,0.55); text-align: center; padding: 28px; font-size: 13px; letter-spacing: 0.04em; }
+    footer a { color: rgba(250,246,243,0.55); }
+    footer a:hover { color: var(--fuchsia); text-decoration: none; }
+    .footer-links { margin-top: 10px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── COOKIE LIŠTA ── */
+    .cookie-banner {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
+      background: #FFFFFF; border-top: 1px solid #EADDD3;
+      box-shadow: 0 -4px 16px rgba(42,42,42,0.1);
+      padding: 18px 20px;
+    }
+    .cookie-banner-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    }
+    .cookie-banner p { font-size: 14px; line-height: 1.5; color: #3D3838; margin: 0; flex: 1 1 340px; }
+    .cookie-banner a { color: #D4577A; }
+    .cookie-banner-actions { display: flex; gap: 10px; flex-shrink: 0; }
+    .cookie-banner-actions button {
+      font-family: inherit; font-size: 14px; font-weight: 500; padding: 10px 22px; border-radius: 50px; cursor: pointer; transition: background .2s, transform .2s;
+    }
+    .cookie-accept { background: #D4577A; color: #fff; border: none; }
+    .cookie-accept:hover { background: #B8456A; transform: scale(1.05); }
+    .cookie-reject { background: transparent; color: #6B6058; border: 1px solid #EADDD3; }
+    .cookie-reject:hover { background: #FAF6F3; }
+    @media (max-width: 640px) {
+      .hero { padding-bottom: 104px; }
+      .hero-inner { margin-top: 48px; }
+      .cookie-banner-inner { flex-direction: column; align-items: stretch; text-align: center; }
+      .cookie-banner-actions { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <a href="https://www.veronikajelenova.com" class="hero-brand">Veronika Jelenová</a>
+    <div class="hero-inner">
+      <p class="hero-kicker">Adventní výzva pro regulaci nervového systému</p>
+      <h1>Dožij se Vánoc s úsměvem</h1>
+      <p class="hero-sub">Krátká cvičení a praktické tipy, aby sis prosinec užila a ne ho jenom přežila.</p>
+    </div>
+  </header>
+
+  <main class="form-wrap">
+    <section class="form-card" aria-label="Přihlášení do adventní výzvy">
+      <div class="form-intro">
+        <h2>Chceš přežít advent a Vánoce?</h2>
+        <p>Dej mi svůj e-mail a společně to zvládneme 🩷</p>
+      </div>
+      <!-- Ecomail formulář: pokud se v Ecomailu vytvoří nový, vyměnit id a data-a níže -->
+      <div id="f-2-2bb287d15897fe2f9d89c882af9a3a8b"><div id="ec_form_2-2bb287d15897fe2f9d89c882af9a3a8b"></div></div>
+    </section>
+    <p class="after-note">Výzva je zdarma. Z e-mailů se můžeš kdykoli odhlásit.</p>
+  </main>
+
+  <footer>
+    <p>© 2026 Veronika Jelenová &nbsp;|&nbsp; Regulace nervového systému</p>
+    <div class="footer-links">
+      <a href="https://www.veronikajelenova.com">Hlavní web</a>
+      <a href="https://www.veronikajelenova.com/zasady-ochrany-osobnich-udaju">Ochrana osobních údajů</a>
+      <a href="https://www.veronikajelenova.com/obchodni-podminky">Obchodní podmínky</a>
+    </div>
+  </footer>
+
+  <div id="cookie-banner" class="cookie-banner" hidden>
+    <div class="cookie-banner-inner">
+      <p>🍪 Máte rádi sušenky? Tenhle web jich moc nemá, jen pár drobků pro Google Analytics, abych viděla, že mě někdo čte. <a href="https://www.veronikajelenova.com/zasady-ochrany-osobnich-udaju">Víc v zásadách</a>.</p>
+      <div class="cookie-banner-actions">
+        <button type="button" class="cookie-accept" onclick="cookieConsentAccept()">Dám si</button>
+        <button type="button" class="cookie-reject" onclick="cookieConsentReject()">Ne, děkuji</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ecomail widget -->
+  <script>
+    (function (w,d,s,o,f,js,fjs) {
+      w['ecm-widget']=o;w[o] = w[o] || function () { (w[o].q = w[o].q || []).push(arguments) };
+      js = d.createElement(s), fjs = d.getElementsByTagName(s)[0];
+      js.id = '2-2bb287d15897fe2f9d89c882af9a3a8b'; js.dataset.a = 'veronikajel'; js.src = f; js.async = 1; fjs.parentNode.insertBefore(js, fjs);
+    }(window, document, 'script', 'ecmwidget', 'https://d70shl7vidtft.cloudfront.net/widget.js'));
+  </script>
+
+</body>
+</html>
