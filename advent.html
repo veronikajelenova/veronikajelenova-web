@@ -120,6 +120,17 @@
     }
     .form-intro p { font-size: 15px; color: var(--body-text); margin: 0; }
 
+    /* Po odeslání: schová úvodní text i původní hlášku z Ecomailu a ukáže vlastní poděkování */
+    .form-thanks { display: none; text-align: center; padding: 56px 36px 52px; }
+    .form-thanks h2 {
+      font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400;
+      font-size: clamp(26px, 4vw, 32px); line-height: 1.25; color: var(--fuchsia); margin-bottom: 14px;
+    }
+    .form-thanks p { font-size: 16px; color: var(--body-text); margin: 0; }
+    .form-card .ec-v-form-step-send .ec-v-form-column { display: none !important; }
+    .form-card:has(.ec-v-form-step-send.ec-v-form-step-visible) .form-intro { display: none; }
+    .form-card:has(.ec-v-form-step-send.ec-v-form-step-visible) .form-thanks { display: block; }
+
     .after-note { max-width: 540px; margin: 28px auto 0; text-align: center; font-size: 14px; color: var(--muted); }
 
     footer { background: var(--anthracite); color: rgba(250,246,243,0.55); text-align: center; padding: 28px; font-size: 13px; letter-spacing: 0.04em; }
@@ -172,6 +183,10 @@
       <div class="form-intro">
         <h2>Chceš přežít advent a Vánoce?</h2>
         <p>Dej mi svůj e-mail a společně to zvládneme 🩷</p>
+      </div>
+      <div class="form-thanks">
+        <h2>Hurá, jsi přihlášená!</h2>
+        <p>Podívej se do e-mailu, ať ti nic neuteče 🩷</p>
       </div>
       <!-- Ecomail formulář: pokud se v Ecomailu vytvoří nový, vyměnit id a data-a níže -->
       <div id="f-2-2bb287d15897fe2f9d89c882af9a3a8b"></div>
