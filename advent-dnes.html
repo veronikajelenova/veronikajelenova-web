@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <!-- Google tag (gtag.js) - načte se až po souhlasu s cookies -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('consent', 'default', { 'analytics_storage': 'denied' });
+
+    function loadGtagScript() {
+      if (document.getElementById('ga4-script')) return;
+      var s = document.createElement('script');
+      s.id = 'ga4-script';
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-H3HX6JVR1Q';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', 'G-H3HX6JVR1Q');
+    }
+    function cookieConsentAccept() {
+      localStorage.setItem('cookieConsent', 'accepted');
+      gtag('consent', 'update', { 'analytics_storage': 'granted' });
+      loadGtagScript();
+      var b = document.getElementById('cookie-banner');
+      if (b) b.hidden = true;
+    }
+    function cookieConsentReject() {
+      localStorage.setItem('cookieConsent', 'rejected');
+      var b = document.getElementById('cookie-banner');
+      if (b) b.hidden = true;
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      var consent = localStorage.getItem('cookieConsent');
+      var banner = document.getElementById('cookie-banner');
+      if (consent === 'accepted') {
+        gtag('consent', 'update', { 'analytics_storage': 'granted' });
+        loadGtagScript();
+      } else if (!consent && banner) {
+        banner.hidden = false;
+      }
+    });
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Dnešní okénko | Adventní výzva | Veronika Jelenová</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" /></noscript>
+
+  <style>
+    :root {
+      --white:        #FFFFFF;
+      --cream:        #FAF6F3;
+      --fuchsia:      #D4577A;
+      --fuchsia-dark: #B8456A;
+      --anthracite:   #2A2A2A;
+      --body-text:    #3D3838;
+      --muted:        #6B6058;
+      --border:       #EADDD3;
+      --font: 'Inter', Calibri, system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); font-size: 17px; line-height: 1.75; color: var(--body-text); background: var(--cream); }
+    a { color: var(--fuchsia); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .hero {
+      background: linear-gradient(160deg, var(--fuchsia) 0%, var(--fuchsia-dark) 100%);
+      color: #fff; text-align: center; padding: 28px 24px 110px;
+    }
+    .hero-brand { font-size: 15px; font-weight: 500; letter-spacing: 0.02em; color: rgba(255,255,255,0.92); }
+    .hero-brand:hover { color: #fff; text-decoration: none; }
+    .hero-inner { max-width: 760px; margin: 56px auto 0; }
+    .hero-kicker { font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.88); margin-bottom: 18px; }
+    .hero h1 {
+      font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400;
+      font-size: clamp(32px, 6vw, 52px); line-height: 1.2; color: #fff;
+    }
+
+    main { padding: 0 20px 72px; }
+    .card {
+      max-width: 700px; margin: -56px auto 0; background: #fff;
+      border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(42,42,42,0.10);
+      padding: 40px 40px 36px; position: relative;
+    }
+    .card p { margin-bottom: 18px; }
+    .card p:last-child { margin-bottom: 0; }
+    .video { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; margin-bottom: 26px; }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    audio { width: 100%; margin-bottom: 26px; }
+    .btn {
+      display: inline-block; background: var(--fuchsia); color: #fff; font-weight: 500;
+      padding: 14px 32px; border-radius: 50px; margin: 6px 0 24px; transition: background .2s, transform .2s;
+    }
+    .btn:hover { background: var(--fuchsia-dark); transform: scale(1.05); text-decoration: none; }
+    .closing { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--border); color: var(--muted); font-size: 15px; }
+
+    footer { background: var(--anthracite); color: rgba(250,246,243,0.55); text-align: center; padding: 28px; font-size: 13px; letter-spacing: 0.04em; }
+    footer a { color: rgba(250,246,243,0.55); }
+    footer a:hover { color: var(--fuchsia); text-decoration: none; }
+    .footer-links { margin-top: 10px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+
+    .cookie-banner {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
+      background: #FFFFFF; border-top: 1px solid #EADDD3;
+      box-shadow: 0 -4px 16px rgba(42,42,42,0.1); padding: 18px 20px;
+    }
+    .cookie-banner-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .cookie-banner p { font-size: 14px; line-height: 1.5; color: #3D3838; margin: 0; flex: 1 1 340px; }
+    .cookie-banner a { color: #D4577A; }
+    .cookie-banner-actions { display: flex; gap: 10px; flex-shrink: 0; }
+    .cookie-banner-actions button { font-family: inherit; font-size: 14px; font-weight: 500; padding: 10px 22px; border-radius: 50px; cursor: pointer; transition: background .2s, transform .2s; }
+    .cookie-accept { background: #D4577A; color: #fff; border: none; }
+    .cookie-accept:hover { background: #B8456A; transform: scale(1.05); }
+    .cookie-reject { background: transparent; color: #6B6058; border: 1px solid #EADDD3; }
+    .cookie-reject:hover { background: #FAF6F3; }
+    @media (max-width: 640px) {
+      .hero { padding-bottom: 96px; }
+      .hero-inner { margin-top: 40px; }
+      .card { padding: 28px 22px 26px; }
+      .cookie-banner-inner { flex-direction: column; align-items: stretch; text-align: center; }
+      .cookie-banner-actions { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <a href="https://www.veronikajelenova.com" class="hero-brand">Veronika Jelenová</a>
+    <div class="hero-inner">
+      <p class="hero-kicker" id="kicker">Adventní výzva</p>
+      <h1 id="nadpis">Dnešní okénko</h1>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="obsah" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <p>© 2026 Veronika Jelenová &nbsp;|&nbsp; Regulace nervového systému</p>
+    <div class="footer-links">
+      <a href="https://www.veronikajelenova.com">Hlavní web</a>
+      <a href="https://www.veronikajelenova.com/zasady-ochrany-osobnich-udaju">Ochrana osobních údajů</a>
+    </div>
+  </footer>
+
+  <div id="cookie-banner" class="cookie-banner" hidden>
+    <div class="cookie-banner-inner">
+      <p>🍪 Máte rádi sušenky? Tenhle web jich moc nemá, jen pár drobků pro Google Analytics, abych viděla, že mě někdo čte. <a href="https://www.veronikajelenova.com/zasady-ochrany-osobnich-udaju">Víc v zásadách</a>.</p>
+      <div class="cookie-banner-actions">
+        <button type="button" class="cookie-accept" onclick="cookieConsentAccept()">Dám si</button>
+        <button type="button" class="cookie-reject" onclick="cookieConsentReject()">Ne, děkuji</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ──────────────────────────────────────────────────────────────
+       OBSAH OKÉNEK. Jedno okénko = jeden den. Klíč je datum RRRR-MM-DD.
+       Okénko se ukáže jen v den svého data (podle českého času).
+       Pole: nadpis, text (pole odstavců), video (YouTube ID), audio (adresa souboru),
+             tlacitko ({ text, odkaz }), zaver (věta pod čarou). Co nepotřebuješ, vynech.
+       ────────────────────────────────────────────────────────────── */
+    var DNY = {
+      "2026-12-06": {
+        audio: "/audio/advent-2026-12-06.m4a",
+        text: [
+          "Dneska je druhá adventní neděle. Sedni si s kávou nebo s čajem na 5 minut, zavři si oči a začni si představovat advent a Vánoce.",
+          "Jak by to bylo přesně podle tebe. Co bys ty chtěla dělat? Co by se ti líbilo a co by ti způsobovalo ten hřejivý pocit na hrudníku?",
+          "Pojď si zavřít oči a pojď si to představovat.",
+          "Zaseješ tak první semínko toho, jaký je rozdíl mezi tím, co žiješ, a tím, co bys chtěla žít. A to je první krok k tomu dostat se tam, kam bys chtěla.",
+          "Je to proces, cesta, a je v pořádku, že to není jednoduchý a hned tak, jak bychom chtěli, ale důležitý je začít."
+        ],
+        video: null
+      }
+    };
+
+    var MESICE = ["ledna","února","března","dubna","května","června","července","srpna","září","října","listopadu","prosince"];
+
+    function dnesVPraze() {
+      /* "2026-12-06" podle českého času, bez ohledu na pásmo prohlížeče */
+      return new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Prague' });
+    }
+    function el(tag, text, cls) {
+      var e = document.createElement(tag);
+      if (text) e.textContent = text;
+      if (cls) e.className = cls;
+      return e;
+    }
+    function datumPopis(iso) {
+      var p = iso.split('-');
+      return parseInt(p[2], 10) + '. ' + MESICE[parseInt(p[1], 10) - 1];
+    }
+
+    var param = new URLSearchParams(location.search).get('den');
+    var dnes = /^\d{4}-\d{2}-\d{2}$/.test(param || '') ? param : dnesVPraze(); /* ?den=2026-12-07 pro náhled */
+    var den = DNY[dnes];
+    var box = document.getElementById('obsah');
+
+    document.getElementById('kicker').textContent = 'Adventní výzva';
+    document.getElementById('nadpis').textContent = datumPopis(dnes);
+
+    if (!den) {
+      document.getElementById('nadpis').textContent = datumPopis(dnes);
+      box.appendChild(el('p', 'Dnešní okénko ještě není připravené. Podívej se sem prosím později, nebo si počkej na e-mail. Těším se na tebe 🩷'));
+    } else {
+      if (den.nadpis) document.getElementById('nadpis').textContent = den.nadpis;
+      if (den.video) {
+        var v = el('div', null, 'video');
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(den.video);
+        f.title = 'Video ' + datumPopis(dnes);
+        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        f.allowFullscreen = true;
+        v.appendChild(f);
+        box.appendChild(v);
+      }
+      if (den.audio) {
+        var a = document.createElement('audio');
+        a.controls = true;
+        a.preload = 'metadata';
+        a.src = den.audio;
+        box.appendChild(a);
+      }
+      (den.text || []).forEach(function (t) { box.appendChild(el('p', t)); });
+      if (den.tlacitko) {
+        var b = el('a', den.tlacitko.text, 'btn');
+        b.href = den.tlacitko.odkaz;
+        box.appendChild(b);
+      }
+      if (den.zaver) box.appendChild(el('p', den.zaver, 'closing'));
+    }
+  </script>
+
+</body>
+</html>
