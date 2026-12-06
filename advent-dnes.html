@@ -90,6 +90,11 @@
     }
     .card p { margin-bottom: 18px; }
     .card p:last-child { margin-bottom: 0; }
+    .card h2 { font-size: 20px; font-weight: 500; line-height: 1.4; color: var(--anthracite); margin: 30px 0 14px; }
+    .card h2:first-child, .card audio + h2 { margin-top: 4px; }
+    .card ul { margin: 0 0 20px 22px; }
+    .card li { margin-bottom: 6px; padding-left: 4px; }
+    .card li::marker { color: var(--fuchsia); }
     .video { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; margin-bottom: 26px; }
     .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     audio { width: 100%; margin-bottom: 26px; }
@@ -98,7 +103,62 @@
       padding: 14px 32px; border-radius: 50px; margin: 6px 0 24px; transition: background .2s, transform .2s;
     }
     .btn:hover { background: var(--fuchsia-dark); transform: scale(1.05); text-decoration: none; }
+    .podpis { margin-top: 26px; font-weight: 500; color: var(--anthracite); }
+    .ps { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border); }
+    .ps p { margin-bottom: 16px; }
+    .socky { display: flex; gap: 12px; }
+    .socky a {
+      display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px;
+      border-radius: 50%; background: var(--fuchsia); color: #fff; transition: background .2s, transform .2s;
+    }
+    .socky a:hover { background: var(--fuchsia-dark); transform: scale(1.1); text-decoration: none; }
     .closing { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--border); color: var(--muted); font-size: 15px; }
+
+    .archiv { max-width: 700px; margin: 44px auto 0; text-align: center; }
+    .archiv h2 { font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+    .okenka { display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: center; }
+    .okenko { display: flex; flex-direction: column; align-items: center; width: 92px; color: var(--muted); text-decoration: none; transition: transform .2s; }
+    .okenko:hover { transform: translateY(-4px); text-decoration: none; }
+    .okenko .sklo {
+      position: relative; display: block; width: 88px; height: 112px; margin-bottom: 18px;
+      border: 5px solid var(--fuchsia); border-radius: 44px 44px 3px 3px;
+      background: #FCEDF1; transition: background .2s, box-shadow .2s;
+    }
+    /* příčky okna */
+    .okenko .sklo::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        linear-gradient(var(--fuchsia), var(--fuchsia)) center / 4px 100% no-repeat,
+        linear-gradient(var(--fuchsia), var(--fuchsia)) 0 56% / 100% 4px no-repeat;
+    }
+    /* parapet */
+    .okenko .sklo::after {
+      content: ''; position: absolute; left: -11px; right: -11px; bottom: -14px; height: 9px;
+      background: var(--fuchsia-dark); border-radius: 3px;
+    }
+    .okenko .cislo {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1;
+      width: 38px; height: 38px; line-height: 36px; text-align: center; border-radius: 50%;
+      background: #fff; border: 1px solid var(--border);
+      font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 21px; color: var(--fuchsia);
+    }
+    .okenko .mesic { font-size: 12px; line-height: 1.3; }
+    .okenko:hover .sklo { background: #FFF1C9; }
+    .okenko.aktualni .sklo { background: #FFEBB5; box-shadow: 0 0 26px rgba(255, 196, 80, 0.55); }
+    .okenko.aktualni .cislo { background: var(--fuchsia); border-color: var(--fuchsia); color: #fff; }
+    .okenko.aktualni .mesic { color: var(--fuchsia-dark); font-weight: 500; }
+    /* zamčená okna */
+    .okenko.zamcene { cursor: default; opacity: .8; }
+    .okenko.zamcene:hover { transform: none; }
+    .okenko.zamcene .sklo { border-color: #DDBFC9; background: #F1ECE8; }
+    .okenko.zamcene .sklo::before {
+      background:
+        linear-gradient(#DDBFC9, #DDBFC9) center / 4px 100% no-repeat,
+        linear-gradient(#DDBFC9, #DDBFC9) 0 56% / 100% 4px no-repeat;
+    }
+    .okenko.zamcene .sklo::after { background: #CDB0BA; }
+    .okenko.zamcene .cislo { color: #B9A9AE; }
+    .okenko.zamcene .zamek { position: absolute; left: 50%; bottom: 9px; transform: translateX(-50%); font-size: 15px; line-height: 1; }
 
     footer { background: var(--anthracite); color: rgba(250,246,243,0.55); text-align: center; padding: 28px; font-size: 13px; letter-spacing: 0.04em; }
     footer a { color: rgba(250,246,243,0.55); }
@@ -140,6 +200,10 @@
 
   <main>
     <section class="card" id="obsah" aria-live="polite"></section>
+    <nav class="archiv" id="archiv" aria-label="Všechna okénka" hidden>
+      <h2>Adventní kalendář</h2>
+      <div class="okenka" id="okenka"></div>
+    </nav>
   </main>
 
   <footer>
@@ -164,7 +228,7 @@
     /* ──────────────────────────────────────────────────────────────
        OBSAH OKÉNEK. Jedno okénko = jeden den. Klíč je datum RRRR-MM-DD.
        Okénko se ukáže jen v den svého data (podle českého času).
-       Pole: nadpis, text (pole odstavců), video (YouTube ID), audio (adresa souboru),
+       Pole: nadpis, text (pole odstavců; { h: "mezititulek" } a { ul: ["odrážka", ...] } jsou také možné), video (YouTube ID), audio (adresa souboru),
              tlacitko ({ text, odkaz }), zaver (věta pod čarou). Co nepotřebuješ, vynech.
        ────────────────────────────────────────────────────────────── */
     var DNY = {
@@ -178,8 +242,42 @@
           "Je to proces, cesta, a je v pořádku, že to není jednoduchý a hned tak, jak bychom chtěli, ale důležitý je začít."
         ],
         video: null
+      },
+      "2026-12-07": {
+        audio: "/audio/advent-2026-12-07.m4a",
+        text: [
+          { h: "Co letos dělat nebudeš" },
+          "Ahoj, přeju ti krásné pondělí.",
+          "Dneska to bude o tom, co letošní Vánoce dělat nebudeš.",
+          "Včera sis představovala, jak by vypadal advent podle tebe. Jestli ses k tomu nedostala, pusť si včerejší audio a udělej si to teď. Trvá jen 5 minut a krásně si u toho odpočineš.",
+          "Dneska začneš svůj advent plnit tím, že si něco ubereš. Věci, které nikdy nechceš dělat, ale vždycky je nakonec uděláš :)",
+          { h: "Tvůj dnešní úkol" },
+          "Vezmi si papír nebo poznámky v telefonu (já doporučuju papír) a napiš si svůj anti to-do list.",
+          "Jsou to věci, které do Vánoc rozhodně dělat nebudeš. I když máš pocit, že bys měla. Prostě je dělat nechceš a letos se na ně normálně vybodneš.",
+          "Pro inspiraci, na mém anti to-do listu je:",
+          { ul: ["mytí oken", "mytí kuchyně", "pečení víc než tří druhů cukroví (možná budou jenom dva :))"] },
+          "Napiš si alespoň tři věci.",
+          "Hezky se na ten hotový seznam podívej s klidným nádechem a výdechem. Dej si ruku na srdce a vnitřně se na sebe usměj. Protože právě teď si děláš místo pro to, co dělat opravdu chceš.",
+          "To, co nervová soustava potřebuje, je ubrat spěch. To, že jsi v konstantním spěchu, poloběhu, honění se, tě neustále udržuje v aktivovaném stavu.",
+          "A mýt okna tě nikdo nenutí, ani péct ty nekonečný hory cukroví. Máš to jen jako zaběhnutý zvyk, který se opakuje. Letos to prostě vynecháš.",
+          "Pro mě za mě běž klidně koupit cukroví do obchodu 😀🙈",
+          "Pojďme to letos dělat trochu na pankáče. Uleví se nám, nakonec i lidem kolem nás. Protože nebudeme unavený a vyčerpaný a budeme víc zářit pro sebe i pro ostatní.",
+          "A ten seznam si dej někam, kde ho budeš mít na očích. Třeba na lednici nebo na plochu počítače. A až tě to zase potáhne ty věci dělat, běž se na něj podívat a připomeň si, že prostě nemusíš ❤️"
+        ],
+        podpis: "Pa, Verča",
+        ps: "PS: Tvůj anti to-do list mě moc zajímá, napiš mi ho 🩷 Buď na e-mail veronika@veronikajelenova.com, nebo ve zprávě na Facebooku či Instagramu.",
+        socky: true,
+        video: null
       }
     };
+
+    var EMAIL = "veronika@veronikajelenova.com";
+    var SOCKY = [
+      { nazev: "Facebook", odkaz: "https://www.facebook.com/profile.php?id=61572610957192",
+        ikona: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg>' },
+      { nazev: "Instagram", odkaz: "https://www.instagram.com/mind_and_body_science/",
+        ikona: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>' }
+    ];
 
     var MESICE = ["ledna","února","března","dubna","května","června","července","srpna","září","října","listopadu","prosince"];
 
@@ -198,15 +296,22 @@
       return parseInt(p[2], 10) + '. ' + MESICE[parseInt(p[1], 10) - 1];
     }
 
-    var param = new URLSearchParams(location.search).get('den');
-    var dnes = /^\d{4}-\d{2}-\d{2}$/.test(param || '') ? param : dnesVPraze(); /* ?den=2026-12-07 pro náhled */
+    var ZACATEK = "2026-12-06", KONEC = "2026-12-24"; /* první a poslední okénko kalendáře */
+    var query = new URLSearchParams(location.search);
+    var param = query.get('den');
+    var dnesSkutecne = dnesVPraze();
+    /* ?den=RRRR-MM-DD otevře starší okénko; budoucí jen s &nahled=ano (pro Veroničinu kontrolu) */
+    var dnes = /^\d{4}-\d{2}-\d{2}$/.test(param || '') ? param : dnesSkutecne;
+    var zamceno = dnes > dnesSkutecne && query.get('nahled') !== 'ano';
     var den = DNY[dnes];
     var box = document.getElementById('obsah');
 
     document.getElementById('kicker').textContent = 'Adventní výzva';
     document.getElementById('nadpis').textContent = datumPopis(dnes);
 
-    if (!den) {
+    if (zamceno) {
+      box.appendChild(el('p', 'Tohle okénko je ještě zamčené. Otevře se ' + datumPopis(dnes) + ' 🩷 Zatím se podívej na dnešní okénko dole v kalendáři.'));
+    } else if (!den) {
       document.getElementById('nadpis').textContent = datumPopis(dnes);
       box.appendChild(el('p', 'Dnešní okénko ještě není připravené. Podívej se sem prosím později, nebo si počkej na e-mail. Těším se na tebe 🩷'));
     } else {
@@ -228,14 +333,77 @@
         a.src = den.audio;
         box.appendChild(a);
       }
-      (den.text || []).forEach(function (t) { box.appendChild(el('p', t)); });
+      (den.text || []).forEach(function (t) {
+        if (typeof t === 'string') { box.appendChild(el('p', t)); return; }
+        if (t.h) { box.appendChild(el('h2', t.h)); return; }
+        if (t.ul) {
+          var ul = document.createElement('ul');
+          t.ul.forEach(function (li) { ul.appendChild(el('li', li)); });
+          box.appendChild(ul);
+        }
+      });
       if (den.tlacitko) {
         var b = el('a', den.tlacitko.text, 'btn');
         b.href = den.tlacitko.odkaz;
         box.appendChild(b);
       }
       if (den.zaver) box.appendChild(el('p', den.zaver, 'closing'));
+      if (den.podpis) box.appendChild(el('p', den.podpis, 'podpis'));
+      if (den.ps) {
+        var ps = el('div', null, 'ps');
+        var pp = document.createElement('p');
+        den.ps.split(EMAIL).forEach(function (cast, i) {
+          if (i === 0) { pp.appendChild(document.createTextNode(cast)); return; }
+          var m = document.createElement('a');
+          m.href = 'mailto:' + EMAIL; m.textContent = EMAIL;
+          pp.appendChild(m);
+          pp.appendChild(document.createTextNode(cast));
+        });
+        ps.appendChild(pp);
+        if (den.socky) {
+          var radek = el('div', null, 'socky');
+          SOCKY.forEach(function (s) {
+            if (!s.odkaz) return;
+            var a = document.createElement('a');
+            a.href = s.odkaz; a.target = '_blank'; a.rel = 'noopener';
+            a.setAttribute('aria-label', s.nazev + ' Veroniky Jelenové');
+            a.title = s.nazev;
+            a.innerHTML = s.ikona;
+            radek.appendChild(a);
+          });
+          ps.appendChild(radek);
+        }
+        box.appendChild(ps);
+      }
     }
+
+    /* Kalendář: všechna okna od ZACATEK do KONEC. Odemčené je dnešní a všechna dřívější (podle českého času), ostatní zamčená. */
+    function dalsiDen(iso) {
+      var d = new Date(iso + 'T12:00:00Z');
+      d.setUTCDate(d.getUTCDate() + 1);
+      return d.toISOString().slice(0, 10);
+    }
+    var seznam = document.getElementById('okenka');
+    for (var k = ZACATEK; k <= KONEC; k = dalsiDen(k)) {
+      var p = k.split('-');
+      var otevrene = k <= dnesSkutecne;
+      var okno = document.createElement(otevrene ? 'a' : 'span');
+      okno.className = 'okenko' + (k === dnes && !zamceno ? ' aktualni' : '') + (otevrene ? '' : ' zamcene');
+      if (otevrene) {
+        okno.href = k === dnesSkutecne ? location.pathname : location.pathname + '?den=' + k;
+        if (k === dnes) okno.setAttribute('aria-current', 'page');
+      } else {
+        okno.title = 'Otevře se ' + datumPopis(k);
+        okno.setAttribute('aria-label', 'Zamčené okénko, otevře se ' + datumPopis(k));
+      }
+      var sklo = el('span', null, 'sklo');
+      sklo.appendChild(el('span', String(parseInt(p[2], 10)), 'cislo'));
+      if (!otevrene) sklo.appendChild(el('span', '🔒', 'zamek'));
+      okno.appendChild(sklo);
+      okno.appendChild(el('span', k === dnesSkutecne ? 'dnes' : MESICE[parseInt(p[1], 10) - 1], 'mesic'));
+      seznam.appendChild(okno);
+    }
+    document.getElementById('archiv').hidden = false;
   </script>
 
 </body>
