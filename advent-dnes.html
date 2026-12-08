@@ -96,6 +96,7 @@
     .card li { margin-bottom: 6px; padding-left: 4px; }
     .card li::marker { color: var(--fuchsia); }
     .video { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; margin-bottom: 26px; }
+    .video.svisle { aspect-ratio: 9 / 16; max-width: 340px; margin-left: auto; margin-right: auto; }
     .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     audio { width: 100%; margin-bottom: 26px; }
     .btn {
@@ -321,7 +322,8 @@
           "Myslím, že má velkou moc a že dokáže změnit život třeba i tobě 🩷"
         ],
         podpis: "S láskou, Verča",
-        video: null
+        video: "4-cdb7P765U",
+        videoSvisle: true
       }
     };
 
@@ -371,7 +373,7 @@
     } else {
       if (den.nadpis) document.getElementById('nadpis').textContent = den.nadpis;
       if (den.video) {
-        var v = el('div', null, 'video');
+        var v = el('div', null, 'video' + (den.videoSvisle ? ' svisle' : ''));
         var f = document.createElement('iframe');
         f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(den.video);
         f.title = 'Video ' + datumPopis(dnes);
