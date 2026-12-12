@@ -117,7 +117,7 @@
 
     .archiv { max-width: 700px; margin: 44px auto 0; text-align: center; }
     .archiv h2 { font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
-    .okenka { display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: center; }
+    .okenka { display: flex; flex-wrap: wrap; gap: 14px 26px; justify-content: center; align-items: flex-start; }
     .okenko { display: flex; flex-direction: column; align-items: center; width: 92px; color: var(--muted); text-decoration: none; transition: transform .2s; }
     .okenko:hover { transform: translateY(-4px); text-decoration: none; }
     .okenko .sklo {
@@ -143,7 +143,7 @@
       background: #fff; border: 1px solid var(--border);
       font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 21px; color: var(--fuchsia);
     }
-    .okenko .mesic { font-size: 12px; line-height: 1.3; }
+    .okenko .mesic { font-size: 12px; line-height: 1.3; text-align: center; }
     .okenko:hover .sklo { background: #FFF1C9; }
     .okenko.aktualni .sklo { background: #FFEBB5; box-shadow: 0 0 26px rgba(255, 196, 80, 0.55); }
     .okenko.aktualni .cislo { background: var(--fuchsia); border-color: var(--fuchsia); color: #fff; }
@@ -234,6 +234,7 @@
        ────────────────────────────────────────────────────────────── */
     var DNY = {
       "2026-12-06": {
+        tema: "Představ si advent",
         audio: "/audio/advent-2026-12-06.m4a",
         text: [
           "Dneska je druhá adventní neděle. Sedni si s kávou nebo s čajem na 5 minut, zavři si oči a začni si představovat advent a Vánoce.",
@@ -248,6 +249,7 @@
         video: null
       },
       "2026-12-07": {
+        tema: "Anti to-do list",
         audio: "/audio/advent-2026-12-07.m4a",
         text: [
           { h: "Co letos dělat nebudeš" },
@@ -274,6 +276,7 @@
         video: null
       },
       "2026-12-08": {
+        tema: "Mentální zátěž",
         audio: "/audio/advent-2026-12-08.m4a",
         text: [
           { h: "Jak snížit mentální zátěž" },
@@ -306,6 +309,7 @@
         video: null
       },
       "2026-12-09": {
+        tema: "Pohybová svačinka",
         text: [
           { h: "Pohybová svačinka" },
           "Ahoj,",
@@ -332,6 +336,7 @@
         videoSvisle: true
       },
       "2026-12-10": {
+        tema: "Tanec a playlist",
         text: [
           { h: "Můj regulační playlist" },
           "Ahoj, přeju ti krásný čtvrtek.",
@@ -352,6 +357,7 @@
         video: null
       },
       "2026-12-11": {
+        tema: "Breath of joy",
         text: [
           { h: "Breath of joy" },
           "Ahoj, přeju ti krásný pátek.",
@@ -366,6 +372,7 @@
         videoSvisle: true
       },
       "2026-12-12": {
+        tema: "Půlka adventu",
         audio: "/audio/advent-2026-12-12.m4a",
         text: [
           { h: "Půlka adventu" },
@@ -380,6 +387,23 @@
         podpis: "S láskou, Verča",
         ps: "PS: Na co jsi přišla? Napiš mi, ráda si to přečtu 🩷 Buď na e-mail veronika@veronikajelenova.com, nebo ve zprávě na Facebooku či Instagramu.",
         socky: true,
+        video: null
+      },
+      "2026-12-13": {
+        tema: "Třetí adventní neděle",
+        audio: "/audio/advent-2026-12-13.m4a",
+        text: [
+          { h: "Třetí adventní neděle" },
+          "Ahoj, dnes je třetí adventní neděle a mě by moc zajímala jedna věc. Ne kvůli mně, ale kvůli tobě.",
+          "Umíš si opravdu udělat čas pro sebe? Vytyčit si doma jasné hranice, s dětmi, manželem, partnerem, a umět si říct o čas pro sebe, když máš pocit, že už fakt meleš z posledního?",
+          "A další otázka: vnímáš, kdy už meleš z posledního?",
+          "Je moc zajímavé, že Vánoce mají být svátky klidu, ale pro většinu lidí jsou to svátky stresu. To je docela vtipný paradox, že? Tak se tomu pojďme zasmát. Dneska ti doporučuju dělat jenom to, co chceš, nebo nic 😀",
+          "Nechci, aby ses dneska učila něco nového, ale můžeš a doporučuju ti projít si ty předchozí okénka. Zkus si skládat ten ucelený obrázek: práce s tělem, práce s hlavou, všímat si sama sebe a toho, jak vlastně teď žiješ... Jestli chceš něco změnit, musíš si nejdřív všimnout, jak na tom jsi teď...",
+          "Tady se můžeš podívat, jaká kdy byla témata:",
+          { prehled: true },
+          "A připomínka na konec: radost, smích, hřejivý pocit na prsou, tanec a přestat všude spěchat. To jsou základní tipy na regulaci nervové soustavy i bez speciálních technik."
+        ],
+        podpis: "Pa, Verča",
         video: null
       }
     };
@@ -449,6 +473,21 @@
       (den.text || []).forEach(function (t) {
         if (typeof t === 'string') { box.appendChild(el('p', t)); return; }
         if (t.h) { box.appendChild(el('h2', t.h)); return; }
+        if (t.prehled) {
+          /* přehled dřívějších okének s tématy, každé je odkaz */
+          var pl = document.createElement('ul');
+          pl.className = 'prehled';
+          Object.keys(DNY).filter(function (k) { return k < dnes && k <= dnesSkutecne && DNY[k].tema; }).sort().forEach(function (k) {
+            var li = document.createElement('li');
+            var a = document.createElement('a');
+            a.href = location.pathname + '?den=' + k;
+            a.textContent = datumPopis(k) + ': ' + DNY[k].tema;
+            li.appendChild(a);
+            pl.appendChild(li);
+          });
+          box.appendChild(pl);
+          return;
+        }
         if (t.ul) {
           var ul = document.createElement('ul');
           t.ul.forEach(function (li) { ul.appendChild(el('li', li)); });
@@ -513,7 +552,9 @@
       sklo.appendChild(el('span', String(parseInt(p[2], 10)), 'cislo'));
       if (!otevrene) sklo.appendChild(el('span', '🔒', 'zamek'));
       okno.appendChild(sklo);
-      okno.appendChild(el('span', k === dnesSkutecne ? 'dnes' : MESICE[parseInt(p[1], 10) - 1], 'mesic'));
+      /* pod oknem: u odemčených téma dne, u zamčených jen datum */
+      var popisek = otevrene ? ((DNY[k] && DNY[k].tema) || datumPopis(k)) : parseInt(p[2], 10) + '. ' + parseInt(p[1], 10) + '.';
+      okno.appendChild(el('span', popisek, 'mesic'));
       seznam.appendChild(okno);
     }
     document.getElementById('archiv').hidden = false;
