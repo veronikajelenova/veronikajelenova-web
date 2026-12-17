@@ -487,6 +487,31 @@
         socky: true,
         video: "A0cJ6Y-a9Ms",
         videoSvisle: true
+      },
+      "2026-12-18": {
+        tema: "Sekvence do postele",
+        text: [
+          { h: "Somatická sekvence do postele" },
+          "Ahoj, přeju ti krásný pátek.",
+          "Dnes jenom krátce, protože toho máme všichni hodně. Spousta z nás určitě jede na výpary z kafe, pěti hodinách spánku a nekonečném to-do listu... 🙈",
+          "Jen tak mimochodem, co tvůj anti to-do list? Máš ho někde na lednici nebo na počítači, aby ti připomínal, co letos o Vánocích nechceš dělat 🙂 Jestli ne, vrať se do okénka č. 7 a připomeň si ho!",
+          "Vraťme se k dnešku. Blesklo mi hlavou, že by se někomu do Vánoc mohlo hodit, co dělat, když se dostane do takzvaného funkčního zamrznutí nebo přímo do dorzálního stavu.",
+          "To je ten stav, kdy se přepneš do módu „zvládnu všechno“. Všechno zařídíš, splníš deadliny v práci, schůzky, to, co po tobě pořád někdo chce. A pak se zastavíš doma v autě před barákem a nedokážeš se zvednout ze sedačky. Ještě deset minut sedíš v autě a nemůžeš se donutit vystoupit. Pak přijdeš domů, všechno obstaráš a padneš na gauč úplně vyčerpaná. Víš, že by sis měla jít lehnout, ale nedokážeš se zvednout.",
+          "Přesně pro tyhle stavy je dnešní líná somatická sestava. Vyzkoušej ji na gauči nebo v posteli před spaním. Klidně ale i na zemi na podložce, kdekoliv budeš chtít. 5 až 10 minut, s jemnou hudbou v uších nebo bez.",
+          "Je to 6 absolutně líných cviků, to zvládneš, a rozhodně nevynechávej tu poslední pozici. Ukonči to nožkama nahoru, opřenýma o zeď.",
+          "Začni tak, že budeš cvičit se mnou podle videa, má asi 3 minuty 😉 Postupně ale můžeš jednotlivé cviky prodlužovat až na jednu minutku, bude to jako pohlazení pro tvoji nervovou soustavu.",
+          "I kdybys měla udělat jenom jednu věc, tak před spaním zvedni nohy nahoru, jednu ruku na srdce a jednu na bříško a chvilku takhle odpočívej.",
+          "Tyhle somatické cviky pomůžou tvému tělu získat zpět pocit bezpečí pro cestu zpět do hřejivého ventrálního parasympatiku. Uvidíš, že se ti zároveň bude daleko lépe usínat a zlepší se ti kvalita spánku."
+        ],
+        podpis: "S láskou, Verča",
+        ps: [
+          "PS: Jestli se ti tenhle kalendář líbí, pošli odkaz kamarádce, budu ráda za sdílení, ať může pomoci co nejvíce ženám 🩷",
+          "Tady máš odkaz ke sdílení: veronikajelenova.com/advent",
+          "Líbí se ti tahle somatická sekvence? Udělej storíčko na Instagramu a označ mě 🩷"
+        ],
+        socky: true,
+        video: "Z2P4_1qTX4Q",
+        videoSvisle: true
       }
     };
 
@@ -585,15 +610,25 @@
       if (den.podpis) box.appendChild(el('p', den.podpis, 'podpis'));
       if (den.ps) {
         var ps = el('div', null, 'ps');
-        var pp = document.createElement('p');
-        den.ps.split(EMAIL).forEach(function (cast, i) {
-          if (i === 0) { pp.appendChild(document.createTextNode(cast)); return; }
-          var m = document.createElement('a');
-          m.href = 'mailto:' + EMAIL; m.textContent = EMAIL;
-          pp.appendChild(m);
-          pp.appendChild(document.createTextNode(cast));
+        /* ps může být jeden řetězec nebo pole odstavců; e-mail a odkaz na /advent se změní na klikací */
+        var psOdstavce = Array.isArray(den.ps) ? den.ps : [den.ps];
+        psOdstavce.forEach(function (odstavec) {
+          var pp = document.createElement('p');
+          odstavec.split(/(veronika@veronikajelenova\.com|veronikajelenova\.com\/advent)/).forEach(function (cast) {
+            if (cast === EMAIL) {
+              var m = document.createElement('a');
+              m.href = 'mailto:' + EMAIL; m.textContent = EMAIL;
+              pp.appendChild(m);
+            } else if (cast === 'veronikajelenova.com/advent') {
+              var l = document.createElement('a');
+              l.href = 'https://www.veronikajelenova.com/advent'; l.textContent = cast;
+              pp.appendChild(l);
+            } else if (cast) {
+              pp.appendChild(document.createTextNode(cast));
+            }
+          });
+          ps.appendChild(pp);
         });
-        ps.appendChild(pp);
         if (den.socky) {
           var radek = el('div', null, 'socky');
           SOCKY.forEach(function (s) {
